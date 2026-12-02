@@ -1,1 +1,1326 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Kinnari Market - Game Top Up Store</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Padauk:wght@400;700&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- ULTRA LIQUID GLASS NATURAL GOLDEN + NEON BLACK UI SYSTEM --- */
+        :root {
+            --bg-color: #050608;
+            --golden-primary: #f59e0b;
+            --golden-light: #fbbf24;
+            --golden-neon: #ffd700;
+            --golden-glow: rgba(251, 191, 36, 0.35);
 
+            --glass-bg: rgba(22, 18, 12, 0.55);
+            --glass-bg-elevated: rgba(36, 28, 16, 0.65);
+            --glass-border: rgba(251, 191, 36, 0.22);
+            --glass-highlight: inset 0 1px 0 rgba(255, 235, 175, 0.4), inset 0 -1px 0 rgba(0, 0, 0, 0.5);
+            --glass-shadow: 0 16px 40px rgba(0, 0, 0, 0.8), 0 4px 15px rgba(245, 158, 11, 0.15);
+
+            --accent-white: #ffffff;
+            --muted-text: #d1d5db;
+            --neon-red: #ff3b30;
+            --neon-green: #34c759;
+
+            --ease-liquid: cubic-bezier(0.16, 1, 0.3, 1);
+            --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Padauk', 'Poppins', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--accent-white);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Ambient Natural Sunlight & Liquid Motion BG */
+        .liquid-ambient {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+            background: radial-gradient(circle at 50% 0%, #1a1409 0%, #050608 85%);
+        }
+
+        .liquid-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(90px);
+            opacity: 0.45;
+            will-change: transform;
+            transition: filter 0.5s ease;
+        }
+
+        .orb-1 {
+            width: 400px;
+            height: 400px;
+            top: -120px;
+            left: -90px;
+            background: radial-gradient(circle, rgba(251, 191, 36, 0.6), rgba(245, 158, 11, 0.2) 70%, transparent);
+            animation: liquidDrift1 14s var(--ease-liquid) infinite alternate;
+        }
+
+        .orb-2 {
+            width: 350px;
+            height: 350px;
+            top: 35%;
+            right: -110px;
+            background: radial-gradient(circle, rgba(217, 119, 6, 0.5), rgba(251, 191, 36, 0.15) 70%, transparent);
+            animation: liquidDrift2 18s var(--ease-liquid) infinite alternate;
+        }
+
+        .orb-3 {
+            width: 400px;
+            height: 400px;
+            bottom: -130px;
+            left: 10%;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.45), rgba(245, 158, 11, 0.1) 70%, transparent);
+            animation: liquidDrift3 16s var(--ease-liquid) infinite alternate;
+        }
+
+        /* Low FPS / Performance Mode Override */
+        body.low-fps .liquid-orb {
+            animation: none !important;
+            filter: blur(40px) !important;
+            opacity: 0.25 !important;
+        }
+        body.low-fps * {
+            backdrop-filter: none !important;
+            -webkit-backdrop-filter: none !important;
+            box-shadow: none !important;
+        }
+
+        @keyframes liquidDrift1 {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(60px, 45px) scale(1.15); }
+        }
+        @keyframes liquidDrift2 {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(-50px, 60px) scale(0.95); }
+        }
+        @keyframes liquidDrift3 {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(45px, -45px) scale(1.1); }
+        }
+
+        .ripple-target {
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s var(--ease-spring), background 0.3s var(--ease-liquid), border-color 0.3s var(--ease-liquid), box-shadow 0.3s var(--ease-liquid);
+            will-change: transform;
+        }
+
+        .ripple-target:hover {
+            border-color: rgba(251, 191, 36, 0.5);
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 10px 25px rgba(245, 158, 11, 0.25);
+        }
+
+        .ripple-target:active {
+            transform: translateY(2px) scale(0.96);
+        }
+
+        /* Header & Kinnari Vibe Font */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 18px;
+            background: rgba(15, 12, 8, 0.75);
+            backdrop-filter: blur(30px) saturate(190%);
+            -webkit-backdrop-filter: blur(30px) saturate(190%);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--glass-border);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.8), var(--glass-highlight);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo {
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            object-fit: cover;
+            border: 1.5px solid var(--golden-light);
+            margin-right: 12px;
+            box-shadow: 0 0 18px var(--golden-glow);
+        }
+
+        .kinnari-brand-title {
+            font-family: 'Cinzel', 'Padauk', serif;
+            font-size: 19px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff 20%, #fef3c7 40%, #fbbf24 70%, #d97706 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 1px;
+            text-shadow: 0 0 20px rgba(251, 191, 36, 0.4);
+        }
+
+        .fps-toggle-btn {
+            background: rgba(251, 191, 36, 0.12);
+            border: 1px solid rgba(251, 191, 36, 0.35);
+            color: var(--golden-light);
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .content-section {
+            display: none;
+            padding: 18px 18px 145px;
+        }
+        .content-section.active {
+            display: block;
+            animation: liquidPageEnter 0.4s var(--ease-liquid) forwards;
+        }
+
+        .home-view {
+            display: none;
+        }
+        .home-view.active-view {
+            display: block;
+            animation: liquidViewSlide 0.38s var(--ease-liquid) forwards;
+        }
+
+        @keyframes liquidPageEnter {
+            0% { opacity: 0; transform: translateY(16px) scale(0.975); filter: blur(6px); }
+            100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+        }
+
+        @keyframes liquidViewSlide {
+            0% { opacity: 0; transform: translateX(14px) translateY(12px) scale(0.975); filter: blur(5px); }
+            100% { opacity: 1; transform: translateX(0) translateY(0) scale(1); filter: blur(0); }
+        }
+
+        .welcome-glass-banner {
+            background: linear-gradient(135deg, rgba(251, 191, 36, 0.15), rgba(20, 16, 10, 0.65));
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow), var(--glass-highlight);
+            border-radius: 22px;
+            padding: 16px 18px;
+            margin-bottom: 18px;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            margin-top: 12px;
+        }
+
+        .smart-icon-ring {
+            width: 80px;
+            height: 80px;
+            border-radius: 22px;
+            padding: 3px;
+            margin-bottom: 12px;
+            background: linear-gradient(145deg, rgba(251, 191, 36, 0.6), rgba(245, 158, 11, 0.15));
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6), 0 0 18px var(--golden-glow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cat-card {
+            background: linear-gradient(155deg, rgba(30, 24, 15, 0.65), rgba(10, 8, 5, 0.82));
+            backdrop-filter: blur(26px);
+            -webkit-backdrop-filter: blur(26px);
+            border-radius: 24px;
+            padding: 16px 12px;
+            text-align: center;
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow), var(--glass-highlight);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cat-card img {
+            width: 100%;
+            height: 100%;
+            border-radius: 19px;
+            object-fit: cover;
+        }
+
+        .cat-card span {
+            font-size: 13px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            padding: 9px 18px;
+            background: rgba(251, 191, 36, 0.12);
+            backdrop-filter: blur(20px);
+            color: #fff;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 18px;
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-highlight);
+        }
+
+        .midnight-black-title {
+            background: linear-gradient(135deg, rgba(35, 27, 16, 0.8), rgba(10, 8, 5, 0.95));
+            backdrop-filter: blur(26px);
+            color: var(--golden-light);
+            text-align: center;
+            padding: 16px 18px;
+            border-radius: 20px;
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow), var(--glass-highlight);
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        /* NEON RED CRITICAL NOTE BOX */
+        .danger-note-block {
+            background: linear-gradient(135deg, rgba(255, 59, 48, 0.22), rgba(20, 8, 8, 0.75));
+            backdrop-filter: blur(22px);
+            color: #ffe5e5;
+            border: 1.5px solid var(--neon-red);
+            border-left: 5px solid var(--neon-red);
+            padding: 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 18px;
+            line-height: 1.65;
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            box-shadow: 0 10px 30px rgba(255, 59, 48, 0.25), var(--glass-highlight);
+        }
+
+        .price-list-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 13px;
+        }
+
+        .section-divider {
+            grid-column: span 2;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 10px 0 4px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: rgba(251, 191, 36, 0.08);
+            border: 1px solid rgba(251, 191, 36, 0.25);
+            font-size: 11.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: var(--golden-light);
+        }
+        .section-divider::before, .section-divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(251, 191, 36, 0.4), transparent);
+        }
+
+        .price-card {
+            background: linear-gradient(155deg, rgba(30, 24, 15, 0.58), rgba(10, 8, 5, 0.8));
+            backdrop-filter: blur(24px);
+            border-radius: 20px;
+            padding: 16px 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow), var(--glass-highlight);
+            text-align: center;
+        }
+
+        .price-card img {
+            width: 54px !important;
+            height: 54px !important;
+            object-fit: contain;
+            margin-bottom: 10px;
+        }
+
+        .price-card .p-amt {
+            font-size: 13px;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 6px;
+        }
+
+        .price-card .p-cost {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--golden-neon);
+            padding: 4px 10px;
+            border-radius: 999px;
+            border: 1px solid rgba(251, 191, 36, 0.4);
+            background-color: rgba(251, 191, 36, 0.12);
+        }
+
+        .pay-card {
+            background: linear-gradient(135deg, rgba(30, 24, 15, 0.65), rgba(10, 8, 5, 0.85));
+            backdrop-filter: blur(24px);
+            border-radius: 20px;
+            padding: 16px;
+            margin-bottom: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow), var(--glass-highlight);
+        }
+
+        .pay-logo-mini {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            margin-right: 14px;
+            object-fit: contain;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 3px;
+        }
+
+        .pay-num {
+            font-weight: 800;
+            font-size: 16px;
+            color: #fff;
+        }
+
+        .pay-name {
+            font-size: 12px;
+            color: var(--muted-text);
+        }
+
+        .copy-text {
+            font-size: 12px;
+            color: var(--golden-light);
+            font-weight: 700;
+            background: rgba(251, 191, 36, 0.18);
+            padding: 7px 14px;
+            border-radius: 999px;
+            border: 1px solid rgba(251, 191, 36, 0.35);
+        }
+
+        #selected-items-section {
+            background: linear-gradient(145deg, rgba(251, 191, 36, 0.15), rgba(15, 12, 8, 0.8));
+            backdrop-filter: blur(28px);
+            border: 1px solid rgba(251, 191, 36, 0.4);
+            border-radius: 22px;
+            padding: 18px;
+            margin: 18px 0;
+            box-shadow: var(--glass-shadow);
+        }
+
+        .selected-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .selected-item-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: rgba(10, 8, 5, 0.7);
+            border: 1px solid rgba(251, 191, 36, 0.2);
+            border-radius: 15px;
+            padding: 10px 12px;
+            margin-bottom: 8px;
+        }
+
+        .qty-controls {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .qty-btn {
+            width: 26px;
+            height: 26px;
+            border-radius: 8px;
+            border: 1px solid rgba(251, 191, 36, 0.3);
+            background: rgba(251, 191, 36, 0.15);
+            color: #fff;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .remove-item-x {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: 1px solid var(--neon-red);
+            background: rgba(255, 59, 48, 0.25);
+            color: #fff;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 92%;
+            max-width: 420px;
+            height: 74px;
+            padding: 6px;
+            background: rgba(15, 12, 8, 0.75);
+            backdrop-filter: blur(32px);
+            -webkit-backdrop-filter: blur(32px);
+            border-radius: 999px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            align-items: center;
+            border: 1px solid var(--glass-border);
+            z-index: 2000;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.8), var(--glass-highlight);
+        }
+
+        .nav-pill-indicator {
+            position: absolute;
+            top: 6px;
+            bottom: 6px;
+            left: 6px;
+            width: calc((100% - 12px) / 3);
+            border-radius: 999px;
+            background: linear-gradient(145deg, rgba(251, 191, 36, 0.35), rgba(245, 158, 11, 0.18));
+            border: 1px solid rgba(251, 191, 36, 0.45);
+            transition: transform 0.45s var(--ease-spring);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+            position: relative;
+            z-index: 1;
+        }
+
+        .nav-item i {
+            font-size: 20px;
+            color: #9ca3af;
+            transition: all 0.38s var(--ease-spring);
+        }
+
+        .nav-item span {
+            font-size: 11px;
+            color: #9ca3af;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.35s var(--ease-liquid);
+            position: absolute;
+            bottom: 8px;
+            font-weight: 700;
+        }
+
+        .nav-item.active i {
+            transform: translateY(-10px) scale(1.06);
+            color: var(--golden-neon);
+            filter: drop-shadow(0 0 10px var(--golden-glow));
+        }
+
+        .nav-item.active span {
+            opacity: 1;
+            transform: translateY(0);
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+    <div class="liquid-ambient">
+        <div class="liquid-orb orb-1"></div>
+        <div class="liquid-orb orb-2"></div>
+        <div class="liquid-orb orb-3"></div>
+    </div>
+
+    <!-- Ads Modal -->
+    <div id="ads-modal" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(3, 4, 6, 0.88); backdrop-filter: blur(28px); z-index: 9999; display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.35s ease;">
+        <div style="background: linear-gradient(155deg, rgba(30, 24, 15, 0.8), rgba(10, 8, 5, 0.95)); backdrop-filter: blur(32px); width: 86%; max-width: 360px; border-radius: 28px; padding: 20px; text-align: center; border: 1px solid var(--glass-border); transform: scale(0.92); transition: transform 0.4s ease; box-shadow: var(--glass-shadow);">
+            <img src="https://i.ibb.co/XxxHysfZ/file-00000000a28082118d24e15403a0c54b.png" alt="Ads" style="width: 100%; border-radius: 18px; margin-bottom: 18px; border: 1px solid var(--glass-border); object-fit: cover;">
+            <button id="ads-btn" disabled style="width: 100%; background: rgba(255, 255, 255, 0.1); color: #9ca3af; border: 1px solid rgba(255, 255, 255, 0.14); padding: 15px; border-radius: 18px; font-size: 15px; font-weight: 700; cursor: not-allowed; transition: all 0.3s ease;">
+                စောင့်ပါ (3)
+            </button>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <img src="https://i.ibb.co/chm1LyN6/file-00000000f2308211b0a3ccf9a6c3dfcb.png" alt="Kinnari Logo" class="logo">
+            <h1 class="kinnari-brand-title">Kinnari Market</h1>
+        </div>
+        <button type="button" class="fps-toggle-btn" onclick="toggleFpsMode()">
+            <i class="fa-solid fa-gauge-high"></i> <span id="fps-mode-label">High FPS</span>
+        </button>
+    </header>
+
+    <!-- HOME TAB -->
+    <main id="home-tab" class="content-section active">
+        <div id="home-main" class="home-view active-view">
+            <div class="welcome-glass-banner">
+                <div style="font-size: 15.5px; font-weight: 700; margin-bottom: 4px; color: var(--golden-light); display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-crown" style="color: var(--golden-neon);"></i>
+                    <span>Welcome To Kinnari Market</span>
+                </div>
+                <p style="font-size: 12px; color: var(--muted-text); font-weight: 500;">ဝယ်ယူလိုသော Game ကို နှိပ်၍ ဈေးနှုန်းများ ကြည့်ရှုနိုင်ပါသည်။</p>
+            </div>
+            
+            <div class="grid-container">
+                <div class="cat-card ripple-target" onclick="showView('mlbb-prices')">
+                    <div class="smart-icon-ring"><img src="https://i.ibb.co/fdJL3mhk/images-5.jpg" alt="MLBB"></div>
+                    <span>Mobile Legends</span>
+                </div>
+                <div class="cat-card ripple-target" onclick="showView('mcgg-prices')">
+                    <div class="smart-icon-ring"><img src="https://i.ibb.co/nsBtcwPN/860e597547cd0e34a981154816fe9739.jpg" alt="MCGG"></div>
+                    <span>Magic Chess Go Go</span>
+                </div>
+                <div class="cat-card ripple-target" onclick="showView('pubg-prices')">
+                    <div class="smart-icon-ring"><img src="https://i.ibb.co/NdswyPtp/images-6.jpg" alt="PUBG"></div>
+                    <span>PUBG Mobile</span>
+                </div>
+                <div class="cat-card ripple-target" onclick="showView('hok-prices')">
+                    <div class="smart-icon-ring"><img src="https://i.ibb.co/r25NZRj3/7a8c435c5071336f0bb4f22dea2adced.jpg" alt="HOK"></div>
+                    <span>Honor Of Kings</span>
+                </div>
+                <div class="cat-card ripple-target" onclick="showView('ff-prices')" style="grid-column: span 2;">
+                    <div class="smart-icon-ring"><img src="https://i.ibb.co/spWTdf40/05e55d6dd73173f755ab5fde46e98b16.jpg" alt="FreeFire"></div>
+                    <span>FreeFire</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- MLBB PRICES -->
+        <div id="mlbb-prices" class="home-view">
+            <div class="back-btn ripple-target" onclick="showView('home-main')"><i class="fa-solid fa-arrow-left"></i> နောက်သို့</div>
+            <div class="midnight-black-title">Mobile Legends Diamonds</div>
+            <div class="danger-note-block">
+                <i class="fa-solid fa-triangle-exclamation" style="color: var(--neon-red); font-size: 18px;"></i> 
+                <div>
+                    <span>Note: MLBB Dia ဝယ်ယူသည့်အခါ မိမိ In Game ID | Server ID ကို Description တွင် ရေးပြီးပို့ပေးရန်!</span>
+                    <div style="margin-top: 8px; color: #fff; font-weight: 700; font-size: 13px;">
+                        <i class="fa-solid fa-hourglass-half" style="color: var(--golden-neon);"></i> ကြာချိန်: 10 မိနစ်ကနေ 20 မိနစ်ကြား
+                    </div>
+                </div>
+            </div>
+            <div class="price-list-container" id="mlbb-container"></div>
+        </div>
+
+        <!-- MCGG PRICES (NEW GAME) -->
+        <div id="mcgg-prices" class="home-view">
+            <div class="back-btn ripple-target" onclick="showView('home-main')"><i class="fa-solid fa-arrow-left"></i> နောက်သို့</div>
+            <div class="midnight-black-title">Magic Chess Go Go</div>
+            <div class="danger-note-block">
+                <i class="fa-solid fa-triangle-exclamation" style="color: var(--neon-red); font-size: 18px;"></i> 
+                <div>
+                    <span>Note: MCGG Diamond ဝယ်ယူသည့်အခါ မိမိ In Game ID ကို Description တွင် ရေးပြီးပို့ပေးရန်!</span>
+                    <div style="margin-top: 8px; color: #fff; font-weight: 700; font-size: 13px;">
+                        <i class="fa-solid fa-hourglass-half" style="color: var(--golden-neon);"></i> ကြာချိန်: 10 မိနစ်ကနေ 20 မိနစ်ကြား
+                    </div>
+                </div>
+            </div>
+            <div class="price-list-container" id="mcgg-container"></div>
+        </div>
+
+        <!-- PUBG PRICES -->
+        <div id="pubg-prices" class="home-view">
+            <div class="back-btn ripple-target" onclick="showView('home-main')"><i class="fa-solid fa-arrow-left"></i> နောက်သို့</div>
+            <div class="midnight-black-title">PUBG Mobile UC</div>
+            <div class="danger-note-block">
+                <i class="fa-solid fa-triangle-exclamation" style="color: var(--neon-red); font-size: 18px;"></i> 
+                <div>
+                    <span>Note: PUBG UC ဝယ်ယူသည့်အခါ မိမိ In Game ID ကို Description တွင်ရေးပြီးပို့ပေးရန်!</span>
+                    <div style="margin-top: 8px; color: #fff; font-weight: 700; font-size: 13px;">
+                        <i class="fa-solid fa-hourglass-half" style="color: var(--golden-neon);"></i> ကြာချိန်: 10 မိနစ်ကနေ 20 မိနစ်ကြား
+                    </div>
+                </div>
+            </div>
+            <div class="price-list-container" id="pubg-container"></div>
+        </div>
+
+        <!-- HOK PRICES -->
+        <div id="hok-prices" class="home-view">
+            <div class="back-btn ripple-target" onclick="showView('home-main')"><i class="fa-solid fa-arrow-left"></i> နောက်သို့</div>
+            <div class="midnight-black-title">Honor Of Kings Tokens</div>
+            <div class="danger-note-block">
+                <i class="fa-solid fa-triangle-exclamation" style="color: var(--neon-red); font-size: 18px;"></i> 
+                <div>
+                    <span>Note: HOK Tokens ဝယ်ယူသည့်အခါ မိမိ In Game ID ကို Description တွင် ရေးပြီးပို့ပေးရန်!</span>
+                    <div style="margin-top: 8px; color: #fff; font-weight: 700; font-size: 13px;">
+                        <i class="fa-solid fa-hourglass-half" style="color: var(--golden-neon);"></i> ကြာချိန်: 10 မိနစ်ကနေ 20 မိနစ်ကြား
+                    </div>
+                </div>
+            </div>
+            <div class="price-list-container" id="hok-container"></div>
+        </div>
+
+        <!-- FREEFIRE PRICES -->
+        <div id="ff-prices" class="home-view">
+            <div class="back-btn ripple-target" onclick="showView('home-main')"><i class="fa-solid fa-arrow-left"></i> နောက်သို့</div>
+            <div class="midnight-black-title">FreeFire Diamonds</div>
+            <div class="danger-note-block">
+                <i class="fa-solid fa-triangle-exclamation" style="color: var(--neon-red); font-size: 18px;"></i> 
+                <div>
+                    <span>Note: FreeFire Dia ဝယ်ယူသည့်အခါ မိမိ In Game ID ကို Description တွင် ရေးပြီးပို့ပေးရန်!</span>
+                    <div style="margin-top: 8px; color: #fff; font-weight: 700; font-size: 13px;">
+                        <i class="fa-solid fa-hourglass-half" style="color: var(--golden-neon);"></i> ကြာချိန်: 10 မိနစ်ကနေ 20 မိနစ်ကြား
+                    </div>
+                </div>
+            </div>
+            <div class="price-list-container" id="ff-container"></div>
+        </div>
+    </main>
+
+    <!-- BUY / PAYMENT TAB -->
+    <main id="buy-tab" class="content-section">
+        <div class="midnight-black-title">ငွေပေးချေရန် အကောင့်များ</div>
+        
+        <div class="pay-card ripple-target" onclick="copyValue('09788319436', this)">
+            <div style="display: flex; align-items: center;">
+                <img src="https://i.ibb.co/0pB9vcGt/IMG-20260329-154219.png" alt="KPay" class="pay-logo-mini">
+                <div>
+                    <div class="pay-num">09788319436</div>
+                    <div class="pay-name">Daw Yin Kyi (KPay)</div>
+                </div>
+            </div>
+            <span class="copy-text">Copy</span>
+        </div>
+
+        <div class="pay-card ripple-target" onclick="copyValue('09788319436', this)">
+            <div style="display: flex; align-items: center;">
+                <img src="https://i.ibb.co/JgDdff5/unnamed-4.png" alt="WavePay" class="pay-logo-mini">
+                <div>
+                    <div class="pay-num">09788319436</div>
+                    <div class="pay-name">Yin Kyi (WavePay)</div>
+                </div>
+            </div>
+            <span class="copy-text">Copy</span>
+        </div>
+
+        <div class="pay-card ripple-target" onclick="copyValue('09448046938', this)">
+            <div style="display: flex; align-items: center;">
+                <img src="https://i.ibb.co/JgDdff5/unnamed-4.png" alt="WavePay" class="pay-logo-mini">
+                <div>
+                    <div class="pay-num">09448046938</div>
+                    <div class="pay-name">Po Po Aung (WavePay)</div>
+                </div>
+            </div>
+            <span class="copy-text">Copy</span>
+        </div>
+
+        <!-- SELECTED ITEMS CART BOX -->
+        <div id="selected-items-section" style="display: none;">
+            <div class="selected-header">
+                <div style="font-size: 14px; font-weight: 800; color: #fff;">
+                    <i class="fa-solid fa-cart-shopping" style="color: var(--golden-light);"></i> ရွေးချယ်ထားသော Items
+                </div>
+                <button type="button" onclick="clearAllSelectedItems()" style="background: rgba(255, 59, 48, 0.2); color: #ff8a80; border: 1px solid var(--neon-red); border-radius: 999px; padding: 4px 10px; font-size: 11px; font-weight: 700; cursor: pointer;">အကုန်ဖျက်</button>
+            </div>
+            <div id="selected-items-list"></div>
+            <div style="display: flex; justify-content: space-between; margin-top: 10px; padding-top: 10px; border-top: 1px dashed rgba(255,255,255,0.2); font-weight: 700;">
+                <span>စုစုပေါင်း ကျသင့်ငွေ</span>
+                <span id="selected-grand-total" style="color: var(--golden-neon); font-size: 15px;">0 Ks</span>
+            </div>
+        </div>
+
+        <!-- CRITICAL PAYMENT NOTE (LARGE FONT) -->
+        <div class="danger-note-block" style="font-size: 14px; margin-top: 20px;">
+            <i class="fa-solid fa-triangle-exclamation" style="color: var(--neon-red); font-size: 22px;"></i>
+            <div>
+                <strong style="color: var(--golden-light); font-size: 15px;">အရေးကြီးမှတ်ချက်များ</strong>
+                <ul style="margin-top: 6px; padding-left: 18px; line-height: 1.8;">
+                    <li>ပြေစာပို့ရာတွင် ဝယ်ယူမည့် Game ၏ အချက်အလက် (ID/Server ID) တွဲပို့ပါ။</li>
+                    <li>ငွေလွှဲမှတ်ချက်တွင် "Shop" ဟုသာ ရေးပါ။ အခြားစာများရေးပါက လက်ခံမည်မဟုတ်ပါ။</li>
+                    <li style="color: var(--neon-red); font-weight: 800;">ငွေအပြည့်လွှဲမှသာ ဝယ်ယူသည့် Items ရောက်မည်!</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Upload Form -->
+        <div style="background: linear-gradient(145deg, rgba(30, 24, 15, 0.65), rgba(10, 8, 5, 0.85)); border: 1px solid var(--glass-border); border-radius: 24px; padding: 20px; backdrop-filter: blur(24px); box-shadow: var(--glass-shadow);">
+            <input type="file" id="receipt-upload" style="display: none;" accept="image/*">
+            <div class="ripple-target" id="upload-box" onclick="document.getElementById('receipt-upload').click()" style="width: 100%; height: 110px; border: 2px dashed rgba(251, 191, 36, 0.5); border-radius: 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: rgba(251, 191, 36, 0.08); margin-bottom: 16px;">
+                <i class="fa-solid fa-cloud-arrow-up" style="font-size: 30px; margin-bottom: 8px; color: var(--golden-light);"></i>
+                <span style="font-size: 13px; font-weight: 700; color: #fff;">ပြေစာပုံတင်ရန် နှိပ်ပါ</span>
+            </div>
+
+            <div style="position: relative;">
+                <span id="remove-preview-btn" onclick="resetUploadState()" style="display: none; position: absolute; top: -10px; right: -10px; background: var(--neon-red); color: white; width: 32px; height: 32px; border-radius: 50%; text-align: center; line-height: 32px; cursor: pointer; z-index: 10; font-weight: bold; font-size: 18px;">×</span>
+            </div>
+            
+            <img id="img-preview" alt="Preview" onclick="document.getElementById('receipt-upload').click()" style="width: 100%; border-radius: 16px; margin-bottom: 16px; display: none; border: 1px solid var(--glass-border);">
+
+            <textarea id="user-info" rows="3" placeholder="Game ID | Server ID များကို ဤနေရာတွင် ရေးပေးပါ..." style="width: 100%; background: rgba(5, 5, 5, 0.8); border: 1px solid var(--glass-border); border-radius: 16px; padding: 14px; color: white; font-size: 13px; outline: none; resize: none; margin-bottom: 15px;"></textarea>
+            
+            <button class="ripple-target" id="send-btn" onclick="sendToTelegram()" style="width: 100%; background: linear-gradient(135deg, #f59e0b, #fbbf24); color: #000; border: none; padding: 16px; border-radius: 18px; font-size: 15px; font-weight: 800; display: none;">ယခုပို့မည်</button>
+        </div>
+    </main>
+
+    <!-- INFO TAB -->
+    <main id="info-tab" class="content-section">
+        <div class="midnight-black-title">Contact Information</div>
+
+        <a href="https://t.me/LaPa_PaBu" target="_blank" class="ripple-target" style="display: flex; align-items: center; background: linear-gradient(135deg, rgba(30, 24, 15, 0.65), rgba(10, 8, 5, 0.85)); padding: 16px 20px; border-radius: 20px; margin-bottom: 12px; text-decoration: none; color: white; border: 1px solid var(--glass-border);">
+            <div style="background: rgba(251, 191, 36, 0.15); width: 44px; height: 44px; border-radius: 14px; display: flex; align-items: center; justify-content: center; margin-right: 14px;">
+                <i class="fa-solid fa-user-tie" style="font-size: 20px; color: var(--golden-light);"></i>
+            </div>
+            <span style="font-size: 14px; font-weight: 600;">Owner : @LaPa_PaBu</span>
+        </a>
+
+        <a href="https://t.me/CEO_ALINA" target="_blank" class="ripple-target" style="display: flex; align-items: center; background: linear-gradient(135deg, rgba(30, 24, 15, 0.65), rgba(10, 8, 5, 0.85)); padding: 16px 20px; border-radius: 20px; margin-bottom: 12px; text-decoration: none; color: white; border: 1px solid var(--glass-border);">
+            <div style="background: rgba(251, 191, 36, 0.15); width: 44px; height: 44px; border-radius: 14px; display: flex; align-items: center; justify-content: center; margin-right: 14px;">
+                <i class="fa-solid fa-user-shield" style="font-size: 20px; color: var(--golden-light);"></i>
+            </div>
+            <span style="font-size: 14px; font-weight: 600;">Admin : @CEO_ALINA</span>
+        </a>
+
+        <a href="https://t.me/KinnaraMarket_bot" target="_blank" class="ripple-target" style="display: flex; align-items: center; background: linear-gradient(135deg, rgba(30, 24, 15, 0.65), rgba(10, 8, 5, 0.85)); padding: 16px 20px; border-radius: 20px; margin-bottom: 12px; text-decoration: none; color: white; border: 1px solid var(--glass-border);">
+            <div style="background: rgba(251, 191, 36, 0.15); width: 44px; height: 44px; border-radius: 14px; display: flex; align-items: center; justify-content: center; margin-right: 14px;">
+                <i class="fa-solid fa-robot" style="font-size: 20px; color: var(--golden-light);"></i>
+            </div>
+            <span style="font-size: 14px; font-weight: 600;">Bot : @KinnaraMarket_bot</span>
+        </a>
+    </main>
+
+    <!-- BOTTOM NAV -->
+    <nav class="bottom-nav">
+        <div class="nav-pill-indicator" id="nav-pill"></div>
+        <div class="nav-item active" onclick="switchTab('home-tab', this, 0)">
+            <i class="fa-solid fa-gamepad"></i><span>Games</span>
+        </div>
+        <div class="nav-item" onclick="switchTab('buy-tab', this, 1)">
+            <i class="fa-solid fa-cart-shopping"></i><span>ဝယ်ယူရန်</span>
+        </div>
+        <div class="nav-item" onclick="switchTab('info-tab', this, 2)">
+            <i class="fa-solid fa-circle-info"></i><span>Info</span>
+        </div>
+    </nav>
+
+    <script>
+        const tg = window.Telegram?.WebApp;
+        if (tg) { tg.expand(); }
+        const user = tg?.initDataUnsafe?.user;
+        const tgUserName = user ? (user.first_name + (user.last_name ? " " + user.last_name : "")) : "Customer (Web)";
+        const tgUserId = user ? user.id : null;
+        const tgUsernameTag = user?.username ? `(@${user.username})` : "";
+
+        const sections = document.querySelectorAll('.content-section');
+        const navItems = document.querySelectorAll('.nav-item');
+        const navPill = document.getElementById('nav-pill');
+
+        let selectedItems = [];
+        const MAX_CART_LIMIT = 10;
+
+        function toggleFpsMode() {
+            document.body.classList.toggle('low-fps');
+            const label = document.getElementById('fps-mode-label');
+            if (document.body.classList.contains('low-fps')) {
+                label.innerText = 'Smooth FPS';
+            } else {
+                label.innerText = 'High FPS';
+            }
+        }
+
+        function parsePriceNumber(priceStr) {
+            const cleaned = String(priceStr).replace(/[^0-9]/g, '');
+            return parseInt(cleaned, 10) || 0;
+        }
+
+        function formatKs(num) {
+            return Number(num || 0).toLocaleString('en-US') + ' Ks';
+        }
+
+        function selectItemAndGoPayment(name, costText) {
+            const cleanName = name.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
+            const unitPrice = parsePriceNumber(costText);
+
+            let totalQtyInCart = selectedItems.reduce((acc, item) => acc + item.qty, 0);
+            if (totalQtyInCart >= MAX_CART_LIMIT) {
+                alert("⚠️ တစ်ခါဝယ်လျှင် အများဆုံး 10 ခုထက်ပို၍ ရွေးချယ်တွက်ချက်၍ မရပါ။");
+                return;
+            }
+
+            const existingIndex = selectedItems.findIndex(item => item.name === cleanName && item.unitPrice === unitPrice);
+            if (existingIndex > -1) {
+                selectedItems[existingIndex].qty += 1;
+            } else {
+                selectedItems.push({
+                    id: Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+                    name: cleanName,
+                    unitPrice: unitPrice,
+                    qty: 1
+                });
+            }
+
+            renderSelectedItems();
+            switchTab('buy-tab', navItems[1], 1);
+        }
+
+        function updateItemQty(id, delta) {
+            const idx = selectedItems.findIndex(item => item.id === id);
+            if (idx === -1) return;
+
+            if (delta > 0) {
+                let totalQtyInCart = selectedItems.reduce((acc, item) => acc + item.qty, 0);
+                if (totalQtyInCart >= MAX_CART_LIMIT) {
+                    alert("⚠️ တစ်ခါဝယ်လျှင် အများဆုံး 10 ခုထက်ပို၍ ရွေးချယ်တွက်ချက်၍ မရပါ။");
+                    return;
+                }
+            }
+
+            selectedItems[idx].qty += delta;
+            if (selectedItems[idx].qty <= 0) {
+                selectedItems.splice(idx, 1);
+            }
+            renderSelectedItems();
+        }
+
+        function removeSelectedItem(id) {
+            selectedItems = selectedItems.filter(item => item.id !== id);
+            renderSelectedItems();
+        }
+
+        function clearAllSelectedItems() {
+            selectedItems = [];
+            renderSelectedItems();
+        }
+
+        function renderSelectedItems() {
+            const box = document.getElementById('selected-items-section');
+            const listEl = document.getElementById('selected-items-list');
+            const grandTotalEl = document.getElementById('selected-grand-total');
+
+            if (!selectedItems.length) {
+                box.style.display = 'none';
+                listEl.innerHTML = '';
+                grandTotalEl.innerText = '0 Ks';
+                return;
+            }
+
+            box.style.display = 'block';
+            let grandTotal = 0;
+
+            listEl.innerHTML = selectedItems.map(item => {
+                const lineTotal = item.unitPrice * item.qty;
+                grandTotal += lineTotal;
+
+                return `
+                    <div class="selected-item-row">
+                        <div style="flex: 1;">
+                            <div style="font-size: 13px; font-weight: 700; color: #fff;">${item.name}</div>
+                            <div style="font-size: 12px; color: var(--golden-light);">${item.qty} ခု × ${formatKs(item.unitPrice)} = ${formatKs(lineTotal)}</div>
+                        </div>
+                        <div class="qty-controls">
+                            <button type="button" class="qty-btn" onclick="updateItemQty('${item.id}', -1)">−</button>
+                            <span style="font-size: 13.5px; font-weight: 800; min-width: 20px; text-align: center;">${item.qty}</span>
+                            <button type="button" class="qty-btn" onclick="updateItemQty('${item.id}', 1)">+</button>
+                        </div>
+                        <button type="button" class="remove-item-x" onclick="removeSelectedItem('${item.id}')">×</button>
+                    </div>
+                `;
+            }).join('');
+
+            grandTotalEl.innerText = formatKs(grandTotal);
+        }
+
+        function switchTab(tabId, el, tabIndex = 0) {
+            sections.forEach(s => s.classList.remove('active'));
+            navItems.forEach(i => i.classList.remove('active'));
+            
+            document.getElementById(tabId).classList.add('active');
+            if (el) el.classList.add('active');
+            if (navPill) {
+                navPill.style.transform = `translateX(${tabIndex * 100}%)`;
+            }
+            
+            if (tabId === 'home-tab') showView('home-main');
+            if (tabId === 'buy-tab') renderSelectedItems();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showView(viewId) {
+            document.querySelectorAll('.home-view').forEach(v => v.classList.remove('active-view'));
+            const targetView = document.getElementById(viewId);
+            if (targetView) targetView.classList.add('active-view');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function copyValue(val, el) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(val).catch(() => {});
+            }
+            const hint = el.querySelector('.copy-text');
+            hint.innerText = "Copied! ✨";
+            hint.style.color = "#000";
+            hint.style.background = "var(--golden-light)";
+            setTimeout(() => { 
+                hint.innerText = "Copy"; 
+                hint.style.color = "var(--golden-light)"; 
+                hint.style.background = "rgba(251, 191, 36, 0.18)";
+            }, 2000);
+        }
+
+        function populateLists() {
+            // MLBB DIAMONDS
+            const mlbbList = [
+                { d: "Weekly Pass", p: "8,450 Ks" },
+                { d: "86 Dia", p: "6,900 Ks" },
+                { d: "172 Dia", p: "13,350 Ks" },
+                { d: "257 Dia", p: "19,400 Ks" },
+                { d: "343 Dia", p: "26,450 Ks" },
+                { d: "429 Dia", p: "32,450 Ks" },
+                { d: "430 Dia", p: "33,000 Ks" },
+                { d: "514 Dia", p: "38,500 Ks" },
+                { d: "600 Dia", p: "45,100 Ks" },
+                { d: "706 Dia", p: "51,850 Ks" },
+                { d: "792 Dia", p: "58,450 Ks" },
+                { d: "878 Dia", p: "64,900 Ks" },
+                { d: "963 Dia", p: "70,950 Ks" },
+                { d: "1049 Dia", p: "77,550 Ks" },
+                { d: "1050 Dia", p: "78,000 Ks" },
+                { d: "1135 Dia", p: "84,000 Ks" },
+                { d: "1220 Dia", p: "90,050 Ks" },
+                { d: "1222 Dia", p: "91,050 Ks" },
+                { d: "1412 Dia", p: "103,400 Ks" },
+                { d: "1584 Dia", p: "116,450 Ks" },
+                { d: "1669 Dia", p: "122,500 Ks" },
+                { d: "1755 Dia", p: "129,050 Ks" },
+                { d: "1841 Dia", p: "135,550 Ks" },
+                { d: "2195 Dia", p: "156,150 Ks" },
+                { d: "2281 Dia", p: "162,700 Ks" },
+                { d: "2452 Dia", p: "175,250 Ks" },
+                { d: "2538 Dia", p: "181,800 Ks" },
+                { d: "2901 Dia", p: "207,650 Ks" },
+                { d: "3073 Dia", p: "220,750 Ks" },
+                { d: "3158 Dia", p: "226,750 Ks" },
+                { d: "3688 Dia", p: "260,250 Ks" },
+                { d: "3945 Dia", p: "279,350 Ks" },
+                { d: "4031 Dia", p: "285,900 Ks" },
+                { d: "4394 Dia", p: "311,750 Ks" },
+                { d: "4566 Dia", p: "324,850 Ks" },
+                { d: "5100 Dia", p: "363,300 Ks" },
+                { d: "5532 Dia", p: "392,400 Ks" },
+                { d: "5704 Dia", p: "405,500 Ks" },
+                { d: "6055 Dia", p: "429,150 Ks" },
+                { d: "6238 Dia", p: "443,950 Ks" },
+                { d: "6752 Dia", p: "482,150 Ks" },
+                { d: "7030 Dia", p: "502,100 Ks" },
+                { d: "7376 Dia", p: "520,150 Ks" },
+                { d: "7727 Dia", p: "548,250 Ks" },
+                { d: "8433 Dia", p: "599,800 Ks" },
+                { d: "9288 Dia", p: "651,900 Ks" },
+                { d: "10700 Dia", p: "754,950 Ks" }
+            ];
+            document.getElementById('mlbb-container').innerHTML = mlbbList.map(item => `
+                <div class="price-card ripple-target" onclick="selectItemAndGoPayment('MLBB ${item.d}', '${item.p}')">
+                    <img src="https://i.ibb.co/PsgwwtMg/file-00000000d23471fabfdffe8f6a1ae135.png" alt="Dia">
+                    <div class="p-amt">${item.d}</div>
+                    <div class="p-cost">${item.p}</div>
+                </div>
+            `).join('');
+
+            // MCGG (MAGIC CHESS GO GO)
+            const mcggPasses = [
+                { name: "MCGG Weekly", p: "9,450 Ks", img: "https://i.ibb.co/Y4ZkkYkf/01-KV6-AMNY0-ECEWCWE9-ZDYQJR20.png" },
+                { name: "Battle For Discount", p: "4,450 Ks", img: "https://i.ibb.co/d4M6qRcz/01-KQ85-P0-GFVF8-CS6-X17-B0-SS1-F1.png" },
+                { name: "Lukas's Battle Bounty", p: "5,050 Ks", img: "https://i.ibb.co/TB2fhCfX/01-KQ85-M38-EVFBNTJ88-EMY4-PNHG.png" }
+            ];
+            const mcgg2x = [
+                { name: "50+ 2x", p: "4,900 Ks" },
+                { name: "150+ 2x", p: "13,900 Ks" },
+                { name: "250+ 2x", p: "22,900 Ks" },
+                { name: "500+ 2x", p: "45,300 Ks" }
+            ];
+            const mcggDia = [
+                { d: "5 Dia", p: "900 Ks" },
+                { d: "11 Dia", p: "1,350 Ks" },
+                { d: "22 Dia", p: "2,150 Ks" },
+                { d: "86 Dia", p: "6,250 Ks" },
+                { d: "172 Dia", p: "11,850 Ks" },
+                { d: "257 Dia", p: "17,450 Ks" },
+                { d: "344 Dia", p: "23,150 Ks" },
+                { d: "516 Dia", p: "34,650 Ks" },
+                { d: "706 Dia", p: "46,100 Ks" },
+                { d: "1346 Dia", p: "84,900 Ks" },
+                { d: "1825 Dia", p: "113,250 Ks" }
+            ];
+
+            let mcggHTML = `<div class="section-divider">MCGG Pass & Bundles</div>`;
+            mcggHTML += mcggPasses.map(item => `
+                <div class="price-card ripple-target" onclick="selectItemAndGoPayment('MCGG ${item.name}', '${item.p}')">
+                    <img src="${item.img}" alt="${item.name}">
+                    <div class="p-amt">${item.name}</div>
+                    <div class="p-cost">${item.p}</div>
+                </div>
+            `).join('');
+
+            mcggHTML += `<div class="section-divider">MCGG 2x Diamonds</div>`;
+            mcggHTML += mcgg2x.map(item => `
+                <div class="price-card ripple-target" onclick="selectItemAndGoPayment('MCGG ${item.name}', '${item.p}')">
+                    <img src="https://i.ibb.co/HfkjRTdh/01-JSEPG6-R0-J4-AMCXEQWHY0-V9-PW.png" alt="${item.name}">
+                    <div class="p-amt">${item.name}</div>
+                    <div class="p-cost">${item.p}</div>
+                </div>
+            `).join('');
+
+            mcggHTML += `<div class="section-divider">MCGG Diamonds</div>`;
+            mcggHTML += mcggDia.map(item => `
+                <div class="price-card ripple-target" onclick="selectItemAndGoPayment('MCGG ${item.d}', '${item.p}')">
+                    <img src="https://i.ibb.co/23Nh6tSD/01-KZM7-W9-N38-BMHG47-DZ2-C4-HVRZ.webp" alt="${item.d}">
+                    <div class="p-amt">${item.d}</div>
+                    <div class="p-cost">${item.p}</div>
+                </div>
+            `).join('');
+
+            document.getElementById('mcgg-container').innerHTML = mcggHTML;
+
+            // PUBG
+            const pubgPrices = [
+                { u: "60 UC", p: "4,700 Ks" },
+                { u: "120 UC", p: "8,900 Ks" },
+                { u: "180 UC", p: "13,200 Ks" },
+                { u: "325 UC", p: "21,300 Ks" },
+                { u: "660 UC", p: "42,000 Ks" },
+                { u: "1800 UC", p: "106,100 Ks" }
+            ];
+            document.getElementById('pubg-container').innerHTML = pubgPrices.map(item => `
+                <div class="price-card ripple-target" onclick="selectItemAndGoPayment('PUBG ${item.u}', '${item.p}')">
+                    <img src="https://i.ibb.co/G3Np0HmP/file-0000000036d871faad98d3f3c563bcf1.png" alt="UC">
+                    <div class="p-amt">${item.u}</div>
+                    <div class="p-cost">${item.p}</div>
+                </div>
+            `).join('');
+
+            // HOK
+            const hokPrices = [
+                { t: "Weekly Card", p: "6,100 Ks" },
+                { t: "80 Tokens", p: "5,100 Ks" },
+                { t: "240 Tokens", p: "14,800 Ks" },
+                { t: "400 Tokens", p: "24,300 Ks" },
+                { t: "1245 Tokens", p: "73,300 Ks" }
+            ];
+            document.getElementById('hok-container').innerHTML = hokPrices.map(item => `
+                <div class="price-card ripple-target" onclick="selectItemAndGoPayment('HOK ${item.t}', '${item.p}')">
+                    <img src="https://i.ibb.co/GQSPFZ4F/01-JGJ6-RF64-PXXTT7181-YTWTV29.png" alt="Token">
+                    <div class="p-amt">${item.t}</div>
+                    <div class="p-cost">${item.p}</div>
+                </div>
+            `).join('');
+
+            // FREEFIRE
+            const ffPrices = [
+                { d: "100 Dia", p: "5,100 Ks" },
+                { d: "210 Dia", p: "9,650 Ks" },
+                { d: "530 Dia", p: "23,650 Ks" },
+                { d: "1080 Dia", p: "47,100 Ks" }
+            ];
+            document.getElementById('ff-container').innerHTML = ffPrices.map(item => `
+                <div class="price-card ripple-target" onclick="selectItemAndGoPayment('FreeFire ${item.d}', '${item.p}')">
+                    <img src="https://i.ibb.co/Qjn6J1q8/01-KQP8-RXP8-KW3-B72-Y6-E65-Q0-G8-J.png" alt="FF">
+                    <div class="p-amt">${item.d}</div>
+                    <div class="p-cost">${item.p}</div>
+                </div>
+            `).join('');
+        }
+
+        window.onload = function() {
+            populateLists();
+
+            const modal = document.getElementById('ads-modal');
+            const adsBtn = document.getElementById('ads-btn');
+            
+            setTimeout(() => {
+                modal.style.opacity = '1';
+                modal.style.pointerEvents = 'auto';
+                modal.firstElementChild.style.transform = 'scale(1)';
+                
+                let timeLeft = 3;
+                const timer = setInterval(() => {
+                    timeLeft--;
+                    if (timeLeft > 0) {
+                        adsBtn.innerText = `စောင့်ပါ (${timeLeft})`;
+                    } else {
+                        clearInterval(timer);
+                        adsBtn.innerText = "OK";
+                        adsBtn.disabled = false;
+                        adsBtn.style.background = "linear-gradient(135deg, #f59e0b, #fbbf24)";
+                        adsBtn.style.color = "#000";
+                        adsBtn.style.cursor = "pointer";
+                        
+                        adsBtn.onclick = function() {
+                            modal.style.opacity = '0';
+                            modal.style.pointerEvents = 'none';
+                            modal.firstElementChild.style.transform = 'scale(0.92)';
+                        };
+                    }
+                }, 1000);
+            }, 600);
+        };
+
+        const fileInput = document.getElementById('receipt-upload');
+        const preview = document.getElementById('img-preview');
+        const sendBtn = document.getElementById('send-btn');
+        const uploadBox = document.getElementById('upload-box');
+
+        fileInput.onchange = function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    preview.src = event.target.result;
+                    preview.style.display = 'block';
+                    uploadBox.style.display = 'none';
+                    sendBtn.style.display = 'block';
+                    document.getElementById('remove-preview-btn').style.display = 'block'; 
+                };
+                reader.readAsDataURL(file);
+            }
+        };
+
+        function resetUploadState() {
+            fileInput.value = '';
+            preview.style.display = 'none';
+            uploadBox.style.display = 'flex';
+            sendBtn.style.display = 'none';
+            document.getElementById('user-info').value = '';
+            document.getElementById('remove-preview-btn').style.display = 'none';
+        }
+
+        function buildSelectedSummaryText() {
+            if (!selectedItems.length) return '';
+            let grandTotal = 0;
+            const lines = selectedItems.map(item => {
+                const lineTotal = item.unitPrice * item.qty;
+                grandTotal += lineTotal;
+                return `• ${item.name} (x${item.qty}) - ${formatKs(lineTotal)}`;
+            });
+            return `ဝယ်ယူထားသော Items:
+${lines.join('
+')}
+စုစုပေါင်း: ${formatKs(grandTotal)}
+
+`;
+        }
+
+        async function sendToTelegram() {
+            const BOT_TOKEN = '9147083613:AAHQmGq61OhTUBVwtycZde_y0wqpbRfrOWI';
+            const STAFF_CHAT_IDS = ['2006437268', '7957640470'];
+
+            const userDescription = document.getElementById('user-info').value.trim();
+
+            if (!userDescription) {
+                alert("ဝယ်ယူသည့် Game ၏ အချက်အလက် (ID | Server ID) များကို Description တွင် ရေးပေးပါ");
+                document.getElementById('user-info').focus();
+                return;
+            }
+            if (!fileInput.files[0]) {
+                alert("ကျေးဇူးပြု၍ ပြေစာပုံ အရင်ရွေးချယ်ပါ");
+                return;
+            }
+
+            sendBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> ပို့နေပါသည်...';
+            sendBtn.disabled = true;
+
+            const currentTime = new Date().toLocaleString('en-US', { timeZone: 'Asia/Yangon' });
+            const itemsSummary = buildSelectedSummaryText();
+
+            const adminCaption = `💬 စာရောက်လာပါသည်
+
+👤 ပို့သူ: ${tgUserName} ${tgUsernameTag}
+🕒 အချိန်: ${currentTime}
+
+${itemsSummary}📝 အကြောင်းအရာ:
+${userDescription}`;
+
+            const replyMarkup = {
+                inline_keyboard: [
+                    [
+                        { text: "⏳ စောင့်ပါ", callback_data: `reply_wait_${tgUserId || 'unknown'}` },
+                        { text: "💰 ရရှိပါသည်", callback_data: `reply_received_${tgUserId || 'unknown'}` },
+                        { text: "✅ ထည့်ပြီး", callback_data: `reply_done_${tgUserId || 'unknown'}` }
+                    ]
+                ]
+            };
+
+            const receiptFile = fileInput.files[0];
+
+            try {
+                const staffResults = await Promise.all(STAFF_CHAT_IDS.map(async (chatId) => {
+                    const fd = new FormData();
+                    fd.append('chat_id', chatId);
+                    fd.append('photo', receiptFile);
+                    fd.append('caption', adminCaption);
+                    fd.append('reply_markup', JSON.stringify(replyMarkup));
+                    const res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendPhoto`, {
+                        method: 'POST',
+                        body: fd
+                    });
+                    return res.ok;
+                }));
+
+                if (staffResults.some(Boolean)) {
+                    sendBtn.innerHTML = '<i class="fa-solid fa-check"></i> ပို့ပြီးပါပြီ';
+                    sendBtn.style.background = '#34c759';
+                    sendBtn.style.color = '#fff';
+                } else {
+                    alert("Error: စာပို့လို့မရပါ။ Connection စစ်ပါ");
+                    sendBtn.disabled = false;
+                    sendBtn.innerHTML = 'ယခုပို့မည်';
+                }
+            } catch (err) {
+                alert("အင်တာနက်ချိတ်ဆက်မှု မရှိပါ");
+                sendBtn.disabled = false;
+                sendBtn.innerHTML = 'ယခုပို့မည်';
+            }
+        }
+    </script>
+</body>
+</html>
