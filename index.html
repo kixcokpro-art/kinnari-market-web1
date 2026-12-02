@@ -9,7 +9,6 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
-        /* --- ULTRA LIQUID GLASS NATURAL GOLDEN + NEON BLACK UI SYSTEM --- */
         :root {
             --bg-color: #050608;
             --golden-primary: #f59e0b;
@@ -48,7 +47,6 @@
             position: relative;
         }
 
-        /* Ambient Natural Sunlight & Liquid Motion BG */
         .liquid-ambient {
             position: fixed;
             inset: 0;
@@ -94,7 +92,6 @@
             animation: liquidDrift3 16s var(--ease-liquid) infinite alternate;
         }
 
-        /* Low FPS / Performance Mode Override */
         body.low-fps .liquid-orb {
             animation: none !important;
             filter: blur(40px) !important;
@@ -137,7 +134,6 @@
             transform: translateY(2px) scale(0.96);
         }
 
-        /* Header & Kinnari Vibe Font */
         .header {
             display: flex;
             align-items: center;
@@ -310,7 +306,6 @@
             text-transform: uppercase;
         }
 
-        /* NEON RED CRITICAL NOTE BOX */
         .danger-note-block {
             background: linear-gradient(135deg, rgba(255, 59, 48, 0.22), rgba(20, 8, 8, 0.75));
             backdrop-filter: blur(22px);
@@ -573,6 +568,46 @@
             transform: translateY(0);
             color: #ffffff;
         }
+
+        /* Ads Modal clean hidden state */
+        #ads-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(3, 4, 6, 0.88);
+            backdrop-filter: blur(28px);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        #ads-modal.open {
+            opacity: 1;
+            pointer-events: auto;
+            visibility: visible;
+        }
+
+        #ads-modal .ads-card {
+            background: linear-gradient(155deg, rgba(30, 24, 15, 0.8), rgba(10, 8, 5, 0.95));
+            backdrop-filter: blur(32px);
+            width: 86%;
+            max-width: 360px;
+            border-radius: 28px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid var(--glass-border);
+            transform: scale(0.92);
+            transition: transform 0.35s ease;
+            box-shadow: var(--glass-shadow);
+        }
+
+        #ads-modal.open .ads-card {
+            transform: scale(1);
+        }
     </style>
 </head>
 <body>
@@ -583,10 +618,10 @@
     </div>
 
     <!-- Ads Modal -->
-    <div id="ads-modal" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(3, 4, 6, 0.88); backdrop-filter: blur(28px); z-index: 9999; display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.35s ease;">
-        <div style="background: linear-gradient(155deg, rgba(30, 24, 15, 0.8), rgba(10, 8, 5, 0.95)); backdrop-filter: blur(32px); width: 86%; max-width: 360px; border-radius: 28px; padding: 20px; text-align: center; border: 1px solid var(--glass-border); transform: scale(0.92); transition: transform 0.4s ease; box-shadow: var(--glass-shadow);">
+    <div id="ads-modal">
+        <div class="ads-card">
             <img src="https://i.ibb.co/XxxHysfZ/file-00000000a28082118d24e15403a0c54b.png" alt="Ads" style="width: 100%; border-radius: 18px; margin-bottom: 18px; border: 1px solid var(--glass-border); object-fit: cover;">
-            <button id="ads-btn" disabled style="width: 100%; background: rgba(255, 255, 255, 0.1); color: #9ca3af; border: 1px solid rgba(255, 255, 255, 0.14); padding: 15px; border-radius: 18px; font-size: 15px; font-weight: 700; cursor: not-allowed; transition: all 0.3s ease;">
+            <button id="ads-btn" type="button" onclick="closeAdsModal()" style="width: 100%; background: rgba(255, 255, 255, 0.14); color: #e5e7eb; border: 1px solid rgba(255, 255, 255, 0.2); padding: 15px; border-radius: 18px; font-size: 15px; font-weight: 700; cursor: pointer; transition: all 0.3s ease;">
                 စောင့်ပါ (3)
             </button>
         </div>
@@ -654,7 +689,7 @@
             <div class="price-list-container" id="mlbb-container"></div>
         </div>
 
-        <!-- MCGG PRICES (NEW GAME) -->
+        <!-- MCGG PRICES -->
         <div id="mcgg-prices" class="home-view">
             <div class="back-btn ripple-target" onclick="showView('home-main')"><i class="fa-solid fa-arrow-left"></i> နောက်သို့</div>
             <div class="midnight-black-title">Magic Chess Go Go</div>
@@ -756,7 +791,6 @@
             <span class="copy-text">Copy</span>
         </div>
 
-        <!-- SELECTED ITEMS CART BOX -->
         <div id="selected-items-section" style="display: none;">
             <div class="selected-header">
                 <div style="font-size: 14px; font-weight: 800; color: #fff;">
@@ -771,7 +805,6 @@
             </div>
         </div>
 
-        <!-- CRITICAL PAYMENT NOTE (LARGE FONT) -->
         <div class="danger-note-block" style="font-size: 14px; margin-top: 20px;">
             <i class="fa-solid fa-triangle-exclamation" style="color: var(--neon-red); font-size: 22px;"></i>
             <div>
@@ -784,7 +817,6 @@
             </div>
         </div>
 
-        <!-- Upload Form -->
         <div style="background: linear-gradient(145deg, rgba(30, 24, 15, 0.65), rgba(10, 8, 5, 0.85)); border: 1px solid var(--glass-border); border-radius: 24px; padding: 20px; backdrop-filter: blur(24px); box-shadow: var(--glass-shadow);">
             <input type="file" id="receipt-upload" style="display: none;" accept="image/*">
             <div class="ripple-target" id="upload-box" onclick="document.getElementById('receipt-upload').click()" style="width: 100%; height: 110px; border: 2px dashed rgba(251, 191, 36, 0.5); border-radius: 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: rgba(251, 191, 36, 0.08); margin-bottom: 16px;">
@@ -846,7 +878,9 @@
 
     <script>
         const tg = window.Telegram?.WebApp;
-        if (tg) { tg.expand(); }
+        if (tg) {
+            try { tg.ready(); tg.expand(); } catch (e) {}
+        }
         const user = tg?.initDataUnsafe?.user;
         const tgUserName = user ? (user.first_name + (user.last_name ? " " + user.last_name : "")) : "Customer (Web)";
         const tgUserId = user ? user.id : null;
@@ -858,6 +892,48 @@
 
         let selectedItems = [];
         const MAX_CART_LIMIT = 10;
+        let adsReadyToClose = false;
+        let adsTimerId = null;
+
+        function closeAdsModal() {
+            const modal = document.getElementById('ads-modal');
+            if (adsTimerId) {
+                clearInterval(adsTimerId);
+                adsTimerId = null;
+            }
+            if (modal) {
+                modal.classList.remove('open');
+            }
+        }
+
+        function startAdsCountdown() {
+            const modal = document.getElementById('ads-modal');
+            const adsBtn = document.getElementById('ads-btn');
+            if (!modal || !adsBtn) return;
+
+            adsReadyToClose = false;
+            let timeLeft = 3;
+            adsBtn.innerText = `စောင့်ပါ (${timeLeft})`;
+            adsBtn.style.background = "rgba(255, 255, 255, 0.14)";
+            adsBtn.style.color = "#e5e7eb";
+
+            setTimeout(() => {
+                modal.classList.add('open');
+                adsTimerId = setInterval(() => {
+                    timeLeft--;
+                    if (timeLeft > 0) {
+                        adsBtn.innerText = `စောင့်ပါ (${timeLeft})`;
+                    } else {
+                        clearInterval(adsTimerId);
+                        adsTimerId = null;
+                        adsReadyToClose = true;
+                        adsBtn.innerText = "OK";
+                        adsBtn.style.background = "linear-gradient(135deg, #f59e0b, #fbbf24)";
+                        adsBtn.style.color = "#000";
+                    }
+                }, 1000);
+            }, 300);
+        }
 
         function toggleFpsMode() {
             document.body.classList.toggle('low-fps');
@@ -975,7 +1051,8 @@
             sections.forEach(s => s.classList.remove('active'));
             navItems.forEach(i => i.classList.remove('active'));
             
-            document.getElementById(tabId).classList.add('active');
+            const targetSection = document.getElementById(tabId);
+            if (targetSection) targetSection.classList.add('active');
             if (el) el.classList.add('active');
             if (navPill) {
                 navPill.style.transform = `translateX(${tabIndex * 100}%)`;
@@ -998,6 +1075,7 @@
                 navigator.clipboard.writeText(val).catch(() => {});
             }
             const hint = el.querySelector('.copy-text');
+            if (!hint) return;
             hint.innerText = "Copied! ✨";
             hint.style.color = "#000";
             hint.style.background = "var(--golden-light)";
@@ -1009,7 +1087,6 @@
         }
 
         function populateLists() {
-            // MLBB DIAMONDS
             const mlbbList = [
                 { d: "Weekly Pass", p: "8,450 Ks" },
                 { d: "86 Dia", p: "6,900 Ks" },
@@ -1067,7 +1144,6 @@
                 </div>
             `).join('');
 
-            // MCGG (MAGIC CHESS GO GO)
             const mcggPasses = [
                 { name: "MCGG Weekly", p: "9,450 Ks", img: "https://i.ibb.co/Y4ZkkYkf/01-KV6-AMNY0-ECEWCWE9-ZDYQJR20.png" },
                 { name: "Battle For Discount", p: "4,450 Ks", img: "https://i.ibb.co/d4M6qRcz/01-KQ85-P0-GFVF8-CS6-X17-B0-SS1-F1.png" },
@@ -1122,7 +1198,6 @@
 
             document.getElementById('mcgg-container').innerHTML = mcggHTML;
 
-            // PUBG
             const pubgPrices = [
                 { u: "60 UC", p: "4,700 Ks" },
                 { u: "120 UC", p: "8,900 Ks" },
@@ -1139,7 +1214,6 @@
                 </div>
             `).join('');
 
-            // HOK
             const hokPrices = [
                 { t: "Weekly Card", p: "6,100 Ks" },
                 { t: "80 Tokens", p: "5,100 Ks" },
@@ -1155,7 +1229,6 @@
                 </div>
             `).join('');
 
-            // FREEFIRE
             const ffPrices = [
                 { d: "100 Dia", p: "5,100 Ks" },
                 { d: "210 Dia", p: "9,650 Ks" },
@@ -1171,39 +1244,10 @@
             `).join('');
         }
 
-        window.onload = function() {
+        document.addEventListener('DOMContentLoaded', function() {
             populateLists();
-
-            const modal = document.getElementById('ads-modal');
-            const adsBtn = document.getElementById('ads-btn');
-            
-            setTimeout(() => {
-                modal.style.opacity = '1';
-                modal.style.pointerEvents = 'auto';
-                modal.firstElementChild.style.transform = 'scale(1)';
-                
-                let timeLeft = 3;
-                const timer = setInterval(() => {
-                    timeLeft--;
-                    if (timeLeft > 0) {
-                        adsBtn.innerText = `စောင့်ပါ (${timeLeft})`;
-                    } else {
-                        clearInterval(timer);
-                        adsBtn.innerText = "OK";
-                        adsBtn.disabled = false;
-                        adsBtn.style.background = "linear-gradient(135deg, #f59e0b, #fbbf24)";
-                        adsBtn.style.color = "#000";
-                        adsBtn.style.cursor = "pointer";
-                        
-                        adsBtn.onclick = function() {
-                            modal.style.opacity = '0';
-                            modal.style.pointerEvents = 'none';
-                            modal.firstElementChild.style.transform = 'scale(0.92)';
-                        };
-                    }
-                }, 1000);
-            }, 600);
-        };
+            startAdsCountdown();
+        });
 
         const fileInput = document.getElementById('receipt-upload');
         const preview = document.getElementById('img-preview');
@@ -1242,12 +1286,7 @@
                 grandTotal += lineTotal;
                 return `• ${item.name} (x${item.qty}) - ${formatKs(lineTotal)}`;
             });
-            return `ဝယ်ယူထားသော Items:
-${lines.join('
-')}
-စုစုပေါင်း: ${formatKs(grandTotal)}
-
-`;
+            return `ဝယ်ယူထားသော Items:\n${lines.join('\n')}\nစုစုပေါင်း: ${formatKs(grandTotal)}\n\n`;
         }
 
         async function sendToTelegram() {
@@ -1272,13 +1311,7 @@ ${lines.join('
             const currentTime = new Date().toLocaleString('en-US', { timeZone: 'Asia/Yangon' });
             const itemsSummary = buildSelectedSummaryText();
 
-            const adminCaption = `💬 စာရောက်လာပါသည်
-
-👤 ပို့သူ: ${tgUserName} ${tgUsernameTag}
-🕒 အချိန်: ${currentTime}
-
-${itemsSummary}📝 အကြောင်းအရာ:
-${userDescription}`;
+            const adminCaption = `💬 စာရောက်လာပါသည်\n\n👤 ပို့သူ: ${tgUserName} ${tgUsernameTag}\n🕒 အချိန်: ${currentTime}\n\n${itemsSummary}📝 အကြောင်းအရာ:\n${userDescription}`;
 
             const replyMarkup = {
                 inline_keyboard: [
