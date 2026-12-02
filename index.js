@@ -48,7 +48,6 @@ bot.on('callback_query', async (query) => {
     let messageToCustomer = "";
     let alertNoticeText = "";
 
-    // CUSTOM MESSAGES EXACTLY AS REQUESTED
     if (action === 'wait') {
         messageToCustomer = "ခနစောင့်ပေးပါ။ ပို့ထားသည့် ပြေစာကို စစ်‌‌ပေးပါမယ်။⏳";
         alertNoticeText = "Customer ထံ 'စောင့်ပါ' စာပို့ပြီးပါပြီ။";
@@ -56,8 +55,8 @@ bot.on('callback_query', async (query) => {
         messageToCustomer = "ငွေရောက်ရှိပါသည်။ ဝယ်ယူထားသည့် items ကိုဖြည့်သွင်းပေးပါမယ်။💰";
         alertNoticeText = "Customer ထံ 'ရရှိပါသည်' စာပို့ပြီးပါပြီ။";
     } else if (action === 'done') {
-        messageToCustomer = "ဝယ်ယူထားသော Items ဖြည့်သွင်းပြီးပါပြီ။✅
-ဝယ်ယူအားပေးမှုအတွက်ကျေးဇူးတင်ပါသည်။❤️";
+        messageToCustomer = `ဝယ်ယူထားသော Items ဖြည့်သွင်းပြီးပါပြီ။✅
+ဝယ်ယူအားပေးမှုအတွက်ကျေးဇူးတင်ပါသည်။❤️`;
         alertNoticeText = "Customer ထံ 'ထည့်ပြီး' စာပို့ပြီးပါပြီ။";
     } else {
         return;
@@ -82,22 +81,16 @@ bot.on('callback_query', async (query) => {
 bot.on('message', (msg) => {
     const chatId = String(msg.chat.id);
 
-    // Skip staff messages
     if (AUTHORIZED_STAFF_IDS.includes(chatId)) return;
 
     const senderName = (msg.from?.first_name || '') + (msg.from?.last_name ? " " + msg.from.last_name : "");
     const usernameTag = msg.from?.username ? `@${msg.from.username}` : "No Username";
 
     const notifyText =
-        `💬 Customer စာရောက်လာပါသည်
-
-` +
-        `👤 Name: ${senderName || 'Customer'} (${usernameTag})
-` +
-        `🆔 ID: ${chatId}
-` +
-        `📝 Message:
-${msg.text || '[Attachment/Media]'}`;
+        `💬 Customer စာရောက်လာပါသည်\n\n` +
+        `👤 Name: ${senderName || 'Customer'} (${usernameTag})\n` +
+        `🆔 ID: ${chatId}\n` +
+        `📝 Message:\n${msg.text || '[Attachment/Media]'}`;
 
     AUTHORIZED_STAFF_IDS.forEach((staffId) => {
         bot.sendMessage(staffId, notifyText);
