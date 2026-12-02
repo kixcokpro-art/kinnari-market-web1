@@ -1,1 +1,12 @@
-
+{
+  "name": "kinnari-market-bot",
+  "version": "1.0.0",
+  "description": "Kinnari Market Game Top-Up Bot Server",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "node-telegram-bot-api": "^0.66.0"
+  }
+}
