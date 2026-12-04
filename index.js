@@ -10,7 +10,7 @@ http.createServer((req, res) => {
     console.log(`HTTP Keep-Alive Server running on port ${PORT}`);
 });
 
-// Bot Token from Environment Variable
+// Bot Token from Environment Variable or Fallback
 const BOT_TOKEN = process.env.BOT_TOKEN || '9147083613:AAHQmGq61OhTUBVwtycZde_y0wqpbRfrOWI';
 const bot = new TelegramBot(BOT_TOKEN, { polling: true });
 
@@ -55,8 +55,7 @@ bot.on('callback_query', async (query) => {
         messageToCustomer = "ငွေရောက်ရှိပါသည်။ ဝယ်ယူထားသည့် items ကိုဖြည့်သွင်းပေးပါမယ်။💰";
         alertNoticeText = "Customer ထံ 'ရရှိပါသည်' စာပို့ပြီးပါပြီ။";
     } else if (action === 'done') {
-        messageToCustomer = `ဝယ်ယူထားသော Items ဖြည့်သွင်းပြီးပါပြီ။✅
-ဝယ်ယူအားပေးမှုအတွက်ကျေးဇူးတင်ပါသည်။❤️`;
+        messageToCustomer = `ဝယ်ယူထားသော Items ဖြည့်သွင်းပြီးပါပြီ။✅\nဝယ်ယူအားပေးမှုအတွက်ကျေးဇူးတင်ပါသည်။❤️`;
         alertNoticeText = "Customer ထံ 'ထည့်ပြီး' စာပို့ပြီးပါပြီ။";
     } else {
         return;
