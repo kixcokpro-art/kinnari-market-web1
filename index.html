@@ -20,7 +20,7 @@
   --glass-highlight: inset 0 1px 0 rgba(255, 235, 175, 0.45), inset 0 -1px 0 rgba(0, 0, 0, 0.6);
   --glass-shadow: 0 16px 40px rgba(0, 0, 0, 0.85), 0 4px 20px rgba(245, 158, 11, 0.25);
   --accent-white: #ffffff;
-  --muted-text: #d1d5db;
+  --muted-text: #e5e7eb;
   --neon-red: #ff3b30;
   --neon-green: #34c759;
   --ease-liquid: cubic-bezier(0.16, 1, 0.3, 1);
@@ -41,6 +41,7 @@ body {
   min-height: 100vh;
   overflow-x: hidden;
   position: relative;
+  font-size: 15px;
 }
 
 /* Ambient Liquid BG */
@@ -122,8 +123,8 @@ body {
 }
 
 .logo {
-  width: 44px;
-  height: 44px;
+  width: 46px;
+  height: 46px;
   border-radius: 14px;
   object-fit: cover;
   border: 1.5px solid var(--golden-light);
@@ -133,7 +134,7 @@ body {
 
 .kinnari-brand-title {
   font-family: 'Cinzel', 'Padauk', serif;
-  font-size: 19px;
+  font-size: 20px;
   font-weight: 800;
   background: linear-gradient(135deg, #fff 10%, #fef3c7 35%, #ffd700 70%, #d97706 100%);
   -webkit-background-clip: text;
@@ -176,7 +177,7 @@ body {
   border: 1px solid var(--glass-border);
   box-shadow: var(--glass-shadow), var(--glass-highlight);
   border-radius: 22px;
-  padding: 16px 18px;
+  padding: 18px 20px;
   margin-bottom: 18px;
 }
 
@@ -211,11 +212,11 @@ body {
 }
 
 .smart-icon-ring-sq {
-  width: 68px;
-  height: 68px;
+  width: 72px;
+  height: 72px;
   border-radius: 20px;
   padding: 3px;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
   background: linear-gradient(145deg, rgba(255, 215, 0, 0.8), rgba(245, 158, 11, 0.2));
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.6), 0 0 16px var(--golden-glow);
   display: flex;
@@ -231,7 +232,7 @@ body {
 }
 
 .cat-card-square span {
-  font-size: 13px;
+  font-size: 14.5px;
   font-weight: 700;
   color: #fff;
   text-shadow: 0 2px 4px rgba(0,0,0,0.8);
@@ -258,12 +259,12 @@ body {
 .back-btn {
   display: inline-flex;
   align-items: center;
-  padding: 9px 18px;
+  padding: 10px 20px;
   background: rgba(251, 191, 36, 0.15);
   backdrop-filter: blur(20px);
   color: #fff;
   border-radius: 999px;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
   margin-bottom: 16px;
   border: 1px solid var(--glass-border);
@@ -275,9 +276,9 @@ body {
   backdrop-filter: blur(26px);
   color: var(--golden-light);
   text-align: center;
-  padding: 15px 18px;
+  padding: 16px 20px;
   border-radius: 20px;
-  font-size: 15px;
+  font-size: 16.5px;
   font-weight: 800;
   margin-bottom: 16px;
   border: 1px solid var(--glass-border);
@@ -285,30 +286,106 @@ body {
   letter-spacing: 0.5px;
 }
 
-/* NEON RED CRITICAL NOTE BOX */
-.danger-note-block-neon {
-  background: linear-gradient(135deg, rgba(255, 59, 48, 0.22), rgba(30, 6, 6, 0.88));
+/* CLEAN NOTE BOX (NO DANGER SIGN) */
+.clean-note-box {
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.12), rgba(20, 16, 10, 0.85));
   backdrop-filter: blur(24px);
-  color: #ff453a;
-  border: 1.8px solid var(--neon-red);
-  padding: 16px;
+  color: #ffffff;
+  border: 1.5px solid var(--golden-light);
+  padding: 16px 18px;
   border-radius: 22px;
-  font-size: 13.5px;
+  font-size: 14.5px;
   font-weight: 600;
   margin-bottom: 18px;
   line-height: 1.7;
-  box-shadow: 0 0 25px rgba(255, 59, 48, 0.35), var(--glass-highlight);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6), var(--glass-highlight);
 }
 
-.danger-note-block-neon .highlight-danger-text {
-  color: #ffffff;
-  font-size: 14.5px;
+.clean-note-box .note-title {
+  color: var(--golden-neon);
+  font-size: 15px;
   font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.clean-note-box .note-time {
+  margin-top: 8px;
+  color: #ffd700;
+  font-weight: 700;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ELEGANT & CLEAN NEON RED CRITICAL NOTICE BOX */
+.notice-box-red {
+  background: linear-gradient(145deg, rgba(35, 8, 8, 0.92), rgba(15, 4, 4, 0.98));
+  border: 2px solid var(--neon-red);
+  border-radius: 24px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 0 30px rgba(255, 59, 48, 0.4), inset 0 0 15px rgba(255, 59, 48, 0.15);
+}
+
+.notice-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 17px;
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.notice-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.notice-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: rgba(255, 59, 48, 0.1);
+  border: 1px solid rgba(255, 59, 48, 0.25);
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #fecaca;
+  line-height: 1.5;
+}
+
+.notice-item i {
+  color: var(--neon-red);
+  font-size: 16px;
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+
+.notice-highlight-card {
+  background: rgba(255, 59, 48, 0.18);
+  border: 1.5px dashed var(--neon-red);
+  border-radius: 16px;
+  padding: 14px;
   text-align: center;
-  margin-top: 10px;
-  padding-top: 10px;
-  border-top: 1px dashed rgba(255, 59, 48, 0.4);
-  text-shadow: 0 0 10px rgba(255, 59, 48, 0.6);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.notice-highlight-text {
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 800;
+  text-shadow: 0 0 10px rgba(255, 59, 48, 0.8);
+  line-height: 1.5;
 }
 
 .price-list-container {
@@ -322,12 +399,12 @@ body {
   display: flex;
   align-items: center;
   gap: 10px;
-  margin: 12px 0 6px;
-  padding: 9px 16px;
+  margin: 14px 0 8px;
+  padding: 10px 18px;
   border-radius: 999px;
   background: rgba(251, 191, 36, 0.12);
   border: 1px solid rgba(251, 191, 36, 0.35);
-  font-size: 12px;
+  font-size: 13.5px;
   font-weight: 800;
   text-transform: uppercase;
   color: var(--golden-neon);
@@ -355,24 +432,24 @@ body {
 }
 
 .price-card img {
-  width: 52px !important;
-  height: 52px !important;
+  width: 56px !important;
+  height: 56px !important;
   object-fit: contain;
   margin-bottom: 10px;
 }
 
 .price-card .p-amt {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
   color: #fff;
   margin-bottom: 6px;
 }
 
 .price-card .p-cost {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 800;
   color: var(--golden-neon);
-  padding: 4px 12px;
+  padding: 5px 14px;
   border-radius: 999px;
   border: 1px solid rgba(251, 191, 36, 0.45);
   background-color: rgba(251, 191, 36, 0.15);
@@ -393,8 +470,8 @@ body {
 }
 
 .pay-logo-mini {
-  width: 46px;
-  height: 46px;
+  width: 48px;
+  height: 48px;
   border-radius: 14px;
   margin-right: 14px;
   object-fit: cover;
@@ -403,17 +480,17 @@ body {
 
 .pay-num {
   font-weight: 800;
-  font-size: 16px;
+  font-size: 17px;
   color: #fff;
 }
 
 .pay-name {
-  font-size: 12.5px;
+  font-size: 13.5px;
   color: var(--muted-text);
 }
 
 .copy-text {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--golden-neon);
   font-weight: 800;
   background: rgba(251, 191, 36, 0.2);
@@ -472,13 +549,13 @@ body {
 }
 
 .nav-item i {
-  font-size: 20px;
+  font-size: 22px;
   color: #9ca3af;
   transition: all 0.38s var(--ease-spring);
 }
 
 .nav-item span {
-  font-size: 11px;
+  font-size: 12px;
   color: #9ca3af;
   opacity: 0;
   transform: translateY(10px);
@@ -505,8 +582,8 @@ body {
   position: fixed;
   bottom: 105px;
   right: 20px;
-  width: 48px;
-  height: 48px;
+  width: 50px;
+  height: 50px;
   border-radius: 50%;
   background: linear-gradient(135deg, rgba(251, 191, 36, 0.9), rgba(217, 119, 6, 0.9));
   color: #000;
@@ -515,7 +592,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 18px;
+  font-size: 20px;
   cursor: pointer;
   z-index: 1900;
   opacity: 0;
@@ -608,14 +685,15 @@ body {
 }
 
 .qty-btn {
-  width: 26px;
-  height: 26px;
+  width: 28px;
+  height: 28px;
   border-radius: 8px;
   border: 1px solid rgba(251, 191, 36, 0.4);
   background: rgba(251, 191, 36, 0.2);
   color: #fff;
   font-weight: 700;
   cursor: pointer;
+  font-size: 15px;
 }
 
 .remove-item-x {
@@ -627,6 +705,7 @@ body {
   color: #fff;
   font-weight: 800;
   cursor: pointer;
+  font-size: 16px;
 }
 </style>
 </head>
@@ -640,7 +719,7 @@ body {
 <div id="ads-modal" class="open">
   <div class="ads-card">
     <img src="https://i.ibb.co/XxxHysfZ/file-00000000a28082118d24e15403a0c54b.png" alt="Ads" style="width: 100%; border-radius: 18px; margin-bottom: 18px; border: 1px solid var(--glass-border); object-fit: cover;">
-    <button id="ads-btn" type="button" onclick="closeAdsModal()" style="width: 100%; background: linear-gradient(135deg, #f59e0b, #fbbf24); color: #000; border: none; padding: 15px; border-radius: 18px; font-size: 15px; font-weight: 800; cursor: pointer;">
+    <button id="ads-btn" type="button" onclick="closeAdsModal()" style="width: 100%; background: linear-gradient(135deg, #f59e0b, #fbbf24); color: #000; border: none; padding: 15px; border-radius: 18px; font-size: 16px; font-weight: 800; cursor: pointer;">
       OK
     </button>
   </div>
@@ -658,11 +737,11 @@ body {
 <main id="home-tab" class="content-section active">
   <div id="home-main" class="home-view active-view">
     <div class="welcome-glass-banner">
-      <div style="font-size: 15.5px; font-weight: 800; margin-bottom: 4px; color: var(--golden-neon); display: flex; align-items: center; gap: 8px;">
+      <div style="font-size: 16.5px; font-weight: 800; margin-bottom: 4px; color: var(--golden-neon); display: flex; align-items: center; gap: 8px;">
         <i class="fa-solid fa-crown"></i>
         <span>Welcome To Kinnari Market</span>
       </div>
-      <p style="font-size: 12px; color: var(--muted-text); font-weight: 500;">ဝယ်ယူလိုသော Game ကို နှိပ်၍ ဈေးနှုန်းများ ကြည့်ရှုနိုင်ပါသည်။</p>
+      <p style="font-size: 13.5px; color: var(--muted-text); font-weight: 500;">ဝယ်ယူလိုသော Game ကို နှိပ်၍ ဈေးနှုန်းများ ကြည့်ရှုနိုင်ပါသည်။</p>
     </div>
 
     <!-- 1:1 PERFECT SQUARE GRID FOR ALL GAMES -->
@@ -684,7 +763,7 @@ body {
         <span>Honor Of Kings</span>
       </div>
       <div class="cat-card-square ripple-target" onclick="showView('ff-prices')" style="grid-column: span 2; aspect-ratio: auto; height: 110px;">
-        <div class="smart-icon-ring-sq" style="width: 54px; height: 54px; margin-bottom: 4px;"><img src="https://i.ibb.co/spWTdf40/05e55d6dd73173f755ab5fde46e98b16.jpg" alt="FreeFire"></div>
+        <div class="smart-icon-ring-sq" style="width: 58px; height: 58px; margin-bottom: 4px;"><img src="https://i.ibb.co/spWTdf40/05e55d6dd73173f755ab5fde46e98b16.jpg" alt="FreeFire"></div>
         <span>FreeFire</span>
       </div>
     </div>
@@ -697,13 +776,10 @@ body {
       <img src="https://files.catbox.moe/1t1yzi.jpg" alt="MLBB Landscape">
     </div>
     <div class="midnight-black-title">Mlbb Diamonds And Pass Prices</div>
-    <div class="danger-note-block-neon">
-      <i class="fa-solid fa-triangle-exclamation" style="font-size: 20px;"></i>
-      <div>
-        <span>Note: MLBB Dia ဝယ်ယူသည့်အခါ မိမိ In Game ID | Server ID ကို Description တွင် ရေးပြီးပို့ပေးရန်!</span>
-        <div style="margin-top: 6px; color: #fff; font-weight: 700; font-size: 13px;">
-          <i class="fa-solid fa-hourglass-half" style="color: var(--golden-neon);"></i> ကြာချိန်: 10 မိနစ်ကနေ 20 မိနစ်ကြား
-        </div>
+    <div class="clean-note-box">
+      <div class="note-title">Note: MLBB Dia ဝယ်ယူသည့်အခါ မိမိ In Game ID | Server ID ကို Description တွင် ရေးပြီးပို့ပေးရန်!</div>
+      <div class="note-time">
+        <i class="fa-solid fa-clock"></i> ကြာချိန်: 10 မိနစ်ကနေ 20 မိနစ်ကြား
       </div>
     </div>
     <div class="price-list-container" id="mlbb-container"></div>
@@ -716,13 +792,10 @@ body {
       <img src="https://files.catbox.moe/d1bwqe.jpg" alt="MCGG Landscape">
     </div>
     <div class="midnight-black-title">Magic Chess Go Go Prices</div>
-    <div class="danger-note-block-neon">
-      <i class="fa-solid fa-triangle-exclamation" style="font-size: 20px;"></i>
-      <div>
-        <span>Note: MCGG Diamond ဝယ်ယူသည့်အခါ မိမိ In Game ID ကို Description တွင် ရေးပြီးပို့ပေးရန်!</span>
-        <div style="margin-top: 6px; color: #fff; font-weight: 700; font-size: 13px;">
-          <i class="fa-solid fa-hourglass-half" style="color: var(--golden-neon);"></i> ကြာချိန်: 10 မိနစ်ကနေ 20 မိနစ်ကြား
-        </div>
+    <div class="clean-note-box">
+      <div class="note-title">Note: MCGG Diamond ဝယ်ယူသည့်အခါ မိမိ In Game ID ကို Description တွင် ရေးပြီးပို့ပေးရန်!</div>
+      <div class="note-time">
+        <i class="fa-solid fa-clock"></i> ကြာချိန်: 10 မိနစ်ကနေ 20 မိနစ်ကြား
       </div>
     </div>
     <div class="price-list-container" id="mcgg-container"></div>
@@ -735,13 +808,10 @@ body {
       <img src="https://files.catbox.moe/8xmny9.jpg" alt="PUBG Landscape">
     </div>
     <div class="midnight-black-title">PUBG Mobile UC Prices</div>
-    <div class="danger-note-block-neon">
-      <i class="fa-solid fa-triangle-exclamation" style="font-size: 20px;"></i>
-      <div>
-        <span>Note: PUBG UC ဝယ်ယူသည့်အခါ မိမိ In Game ID ကို Description တွင်ရေးပြီးပို့ပေးရန်!</span>
-        <div style="margin-top: 6px; color: #fff; font-weight: 700; font-size: 13px;">
-          <i class="fa-solid fa-hourglass-half" style="color: var(--golden-neon);"></i> ကြာချိန်: 10 မိနစ်ကနေ 20 မိနစ်ကြား
-        </div>
+    <div class="clean-note-box">
+      <div class="note-title">Note: PUBG UC ဝယ်ယူသည့်အခါ မိမိ In Game ID ကို Description တွင်ရေးပြီးပို့ပေးရန်!</div>
+      <div class="note-time">
+        <i class="fa-solid fa-clock"></i> ကြာချိန်: 10 မိနစ်ကနေ 20 မိနစ်ကြား
       </div>
     </div>
     <div class="price-list-container" id="pubg-container"></div>
@@ -754,13 +824,10 @@ body {
       <img src="https://files.catbox.moe/v7u0j9.jpg" alt="HOK Landscape">
     </div>
     <div class="midnight-black-title">Honor Of Kings Tokens Prices</div>
-    <div class="danger-note-block-neon">
-      <i class="fa-solid fa-triangle-exclamation" style="font-size: 20px;"></i>
-      <div>
-        <span>Note: HOK Tokens ဝယ်ယူသည့်အခါ မိမိ In Game ID ကို Description တွင် ရေးပြီးပို့ပေးရန်!</span>
-        <div style="margin-top: 6px; color: #fff; font-weight: 700; font-size: 13px;">
-          <i class="fa-solid fa-hourglass-half" style="color: var(--golden-neon);"></i> ကြာချိန်: 10 မိနစ်ကနေ 20 မိနစ်ကြား
-        </div>
+    <div class="clean-note-box">
+      <div class="note-title">Note: HOK Tokens ဝယ်ယူသည့်အခါ မိမိ In Game ID ကို Description တွင် ရေးပြီးပို့ပေးရန်!</div>
+      <div class="note-time">
+        <i class="fa-solid fa-clock"></i> ကြာချိန်: 10 မိနစ်ကနေ 20 မိနစ်ကြား
       </div>
     </div>
     <div class="price-list-container" id="hok-container"></div>
@@ -773,13 +840,10 @@ body {
       <img src="https://files.catbox.moe/qbsi8c.jpg" alt="FreeFire Landscape">
     </div>
     <div class="midnight-black-title">FreeFire Diamonds Prices</div>
-    <div class="danger-note-block-neon">
-      <i class="fa-solid fa-triangle-exclamation" style="font-size: 20px;"></i>
-      <div>
-        <span>Note: FreeFire Dia ဝယ်ယူသည့်အခါ မိမိ In Game ID ကို Description တွင် ရေးပြီးပို့ပေးရန်!</span>
-        <div style="margin-top: 6px; color: #fff; font-weight: 700; font-size: 13px;">
-          <i class="fa-solid fa-hourglass-half" style="color: var(--golden-neon);"></i> ကြာချိန်: 10 မိနစ်ကနေ 20 မိနစ်ကြား
-        </div>
+    <div class="clean-note-box">
+      <div class="note-title">Note: FreeFire Dia ဝယ်ယူသည့်အခါ မိမိ In Game ID ကို Description တွင် ရေးပြီးပို့ပေးရန်!</div>
+      <div class="note-time">
+        <i class="fa-solid fa-clock"></i> ကြာချိန်: 10 မိနစ်ကနေ 20 မိနစ်ကြား
       </div>
     </div>
     <div class="price-list-container" id="ff-container"></div>
@@ -840,31 +904,43 @@ body {
 
   <div id="selected-items-section" style="display: none;">
     <div class="selected-header">
-      <div style="font-size: 14px; font-weight: 800; color: #fff;">
+      <div style="font-size: 15px; font-weight: 800; color: #fff;">
         <i class="fa-solid fa-cart-shopping" style="color: var(--golden-light);"></i> ရွေးချယ်ထားသော Items
       </div>
-      <button type="button" onclick="clearAllSelectedItems()" style="background: rgba(255, 59, 48, 0.25); color: #ff8a80; border: 1px solid var(--neon-red); border-radius: 999px; padding: 4px 10px; font-size: 11px; font-weight: 700; cursor: pointer;">အကုန်ဖျက်</button>
+      <button type="button" onclick="clearAllSelectedItems()" style="background: rgba(255, 59, 48, 0.25); color: #ff8a80; border: 1px solid var(--neon-red); border-radius: 999px; padding: 5px 12px; font-size: 12px; font-weight: 700; cursor: pointer;">အကုန်ဖျက်</button>
     </div>
     <div id="selected-items-list"></div>
     <div style="display: flex; justify-content: space-between; margin-top: 10px; padding-top: 10px; border-top: 1px dashed rgba(255,255,255,0.2); font-weight: 700;">
-      <span>စုစုပေါင်း ကျသင့်ငွေ</span>
-      <span id="selected-grand-total" style="color: var(--golden-neon); font-size: 15px;">0 Ks</span>
+      <span style="font-size: 15px;">စုစုပေါင်း ကျသင့်ငွေ</span>
+      <span id="selected-grand-total" style="color: var(--golden-neon); font-size: 16px;">0 Ks</span>
     </div>
   </div>
 
-  <!-- NEON RED CRITICAL NOTE BOX -->
-  <div class="danger-note-block-neon">
-    <div style="font-size: 15px; font-weight: 800; color: #ffffff; text-align: center; margin-bottom: 8px;">
-      🚨 ငွေမလွှဲခင် အရေးကြီးမှတ်ချက် 🚨
+  <!-- ELEGANT & CLEAN NEON RED NOTICE BOX -->
+  <div class="notice-box-red">
+    <div class="notice-header">
+      <i class="fa-solid fa-shield-halved" style="color: var(--neon-red);"></i>
+      <span>ငွေမလွှဲခင် အရေးကြီးမှတ်ချက်</span>
     </div>
-    <ul style="padding-left: 18px; line-height: 1.8;">
-      <li> ပြေစာပို့ရာတွင် ဝယ်ယူသည့် Game ၏အချက်အလက်ကို Description တွင်ရေး‌၍ ပို့ပေးပါ။</li>
-      <li> ပြေစာပို့ရာတွင် "Shop" ဒါမှမဟုတ် auto ပါသည့် စာသားများကိုသာ ရေးပါ။ အခြားစာများရေးပါက လက်ခံမည်မဟုတ်ပါ။</li>
-      <li> ဖုန်းဘေဖြင့် ဝယ်ယူပါက ရရှိမည်မဟုတ်</li>
-    </ul>
-    <div class="highlight-danger-text">
-      • ငွေအပြည့်လွှဲမှသာ ဝယ်ယူသည့် Game Item ရောက်မည်! •<br>
-      • ငွေလွှဲပြီးပါက ပြေစာကို 10 မိနစ်အတွင်းပို့ပေးပါဗျာ။ မပို့ပါက ငွေအဆုံးပါ။ •
+    
+    <div class="notice-list">
+      <div class="notice-item">
+        <i class="fa-solid fa-circle-check"></i>
+        <span>ပြေစာပို့ရာတွင် ဝယ်ယူသည့် Game ၏အချက်အလက်ကို Description တွင်ရေး‌၍ ပို့ပေးပါ။</span>
+      </div>
+      <div class="notice-item">
+        <i class="fa-solid fa-circle-check"></i>
+        <span>ပြေစာပို့ရာတွင် "Shop" ဒါမှမဟုတ် auto ပါသည့် စာသားများကိုသာ ရေးပါ။ အခြားစာများရေးပါက လက်ခံမည်မဟုတ်ပါ။</span>
+      </div>
+      <div class="notice-item">
+        <i class="fa-solid fa-circle-xmark" style="color: #ff6b6b;"></i>
+        <span>ဖုန်းဘေဖြင့် ဝယ်ယူပါက ရရှိမည်မဟုတ်ပါ။</span>
+      </div>
+    </div>
+
+    <div class="notice-highlight-card">
+      <div class="notice-highlight-text">• ငွေအပြည့်လွှဲမှသာ ဝယ်ယူသည့် Game Item ရောက်မည်! •</div>
+      <div class="notice-highlight-text">• ငွေလွှဲပြီးပါက ပြေစာကို 10 မိနစ်အတွင်းပို့ပေးပါဗျာ။ မပို့ပါက ငွေအဆုံးပါ။ •</div>
     </div>
   </div>
 
@@ -872,8 +948,8 @@ body {
   <div style="background: linear-gradient(145deg, rgba(30, 24, 15, 0.7), rgba(10, 8, 5, 0.88)); border: 1px solid var(--glass-border); border-radius: 24px; padding: 20px; backdrop-filter: blur(24px); box-shadow: var(--glass-shadow);">
     <input type="file" id="receipt-upload" style="display: none;" accept="image/*">
     <div class="ripple-target" id="upload-box" onclick="document.getElementById('receipt-upload').click()" style="width: 100%; height: 110px; border: 2px dashed rgba(251, 191, 36, 0.5); border-radius: 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: rgba(251, 191, 36, 0.08); margin-bottom: 16px;">
-      <i class="fa-solid fa-cloud-arrow-up" style="font-size: 30px; margin-bottom: 8px; color: var(--golden-light);"></i>
-      <span style="font-size: 13px; font-weight: 700; color: #fff;">ပြေစာပုံတင်ရန် နှိပ်ပါ</span>
+      <i class="fa-solid fa-cloud-arrow-up" style="font-size: 32px; margin-bottom: 8px; color: var(--golden-light);"></i>
+      <span style="font-size: 14.5px; font-weight: 700; color: #fff;">ပြေစာပုံတင်ရန် နှိပ်ပါ</span>
     </div>
 
     <div style="position: relative;">
@@ -882,9 +958,9 @@ body {
 
     <img id="img-preview" alt="Preview" onclick="document.getElementById('receipt-upload').click()" style="width: 100%; border-radius: 16px; margin-bottom: 16px; display: none; border: 1px solid var(--glass-border);">
 
-    <textarea id="user-info" rows="3" placeholder="Game ID | Server ID များကို ဤနေရာတွင် ရေးပေးပါ..." style="width: 100%; background: rgba(5, 5, 5, 0.85); border: 1px solid var(--glass-border); border-radius: 16px; padding: 14px; color: white; font-size: 13px; outline: none; resize: none; margin-bottom: 15px;"></textarea>
+    <textarea id="user-info" rows="3" placeholder="Game ID | Server ID များကို ဤနေရာတွင် ရေးပေးပါ..." style="width: 100%; background: rgba(5, 5, 5, 0.85); border: 1px solid var(--glass-border); border-radius: 16px; padding: 14px; color: white; font-size: 14px; outline: none; resize: none; margin-bottom: 15px;"></textarea>
 
-    <button class="ripple-target" id="send-btn" onclick="sendToTelegram()" style="width: 100%; background: linear-gradient(135deg, #f59e0b, #fbbf24); color: #000; border: none; padding: 16px; border-radius: 18px; font-size: 15px; font-weight: 800; display: none;">ယခုပို့မည်</button>
+    <button class="ripple-target" id="send-btn" onclick="sendToTelegram()" style="width: 100%; background: linear-gradient(135deg, #f59e0b, #fbbf24); color: #000; border: none; padding: 16px; border-radius: 18px; font-size: 16px; font-weight: 800; display: none;">ယခုပို့မည်</button>
   </div>
 </main>
 
@@ -896,28 +972,28 @@ body {
     <div style="background: rgba(251, 191, 36, 0.18); width: 44px; height: 44px; border-radius: 14px; display: flex; align-items: center; justify-content: center; margin-right: 14px;">
       <i class="fa-solid fa-user-tie" style="font-size: 20px; color: var(--golden-neon);"></i>
     </div>
-    <span style="font-size: 14px; font-weight: 700;">Owner : @LaPa_PaBu</span>
+    <span style="font-size: 14.5px; font-weight: 700;">Owner : @LaPa_PaBu</span>
   </a>
 
   <a href="https://t.me/CEO_ALINA" target="_blank" class="ripple-target" style="display: flex; align-items: center; background: linear-gradient(135deg, rgba(35, 28, 16, 0.7), rgba(10, 8, 5, 0.88)); padding: 16px 20px; border-radius: 20px; margin-bottom: 12px; text-decoration: none; color: white; border: 1.5px solid var(--glass-border);">
     <div style="background: rgba(251, 191, 36, 0.18); width: 44px; height: 44px; border-radius: 14px; display: flex; align-items: center; justify-content: center; margin-right: 14px;">
       <i class="fa-solid fa-user-shield" style="font-size: 20px; color: var(--golden-neon);"></i>
     </div>
-    <span style="font-size: 14px; font-weight: 700;">Admin : @CEO_ALINA</span>
+    <span style="font-size: 14.5px; font-weight: 700;">Admin : @CEO_ALINA</span>
   </a>
 
   <a href="https://t.me/KixxZGame_Store" target="_blank" class="ripple-target" style="display: flex; align-items: center; background: linear-gradient(135deg, rgba(35, 28, 16, 0.7), rgba(10, 8, 5, 0.88)); padding: 16px 20px; border-radius: 20px; margin-bottom: 12px; text-decoration: none; color: white; border: 1.5px solid var(--glass-border);">
     <div style="background: rgba(251, 191, 36, 0.18); width: 44px; height: 44px; border-radius: 14px; display: flex; align-items: center; justify-content: center; margin-right: 14px;">
       <i class="fa-solid fa-bullhorn" style="font-size: 20px; color: var(--golden-neon);"></i>
     </div>
-    <span style="font-size: 14px; font-weight: 700;">Channel : https://t.me/KixxZGame_Store</span>
+    <span style="font-size: 14.5px; font-weight: 700;">Channel : https://t.me/KixxZGame_Store</span>
   </a>
 
   <a href="https://t.me/KinnariSupporter" target="_blank" class="ripple-target" style="display: flex; align-items: center; background: linear-gradient(135deg, rgba(35, 28, 16, 0.7), rgba(10, 8, 5, 0.88)); padding: 16px 20px; border-radius: 20px; margin-bottom: 12px; text-decoration: none; color: white; border: 1.5px solid var(--glass-border);">
     <div style="background: rgba(251, 191, 36, 0.18); width: 44px; height: 44px; border-radius: 14px; display: flex; align-items: center; justify-content: center; margin-right: 14px;">
       <i class="fa-solid fa-headset" style="font-size: 20px; color: var(--golden-neon);"></i>
     </div>
-    <span style="font-size: 14px; font-weight: 700;">Bot Supporter : @KinnariSupporter</span>
+    <span style="font-size: 14.5px; font-weight: 700;">Bot Supporter : @KinnariSupporter</span>
   </a>
 </main>
 
@@ -956,10 +1032,10 @@ const navPill = document.getElementById('nav-pill');
 const scrollTopBtn = document.getElementById('scroll-top');
 
 let selectedItems = [];
-  const GOOGLE_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSn8NQqkXMKmBM2uqFWh82P2aUloamM0UD7QOBqFGfkOT5BFnuPNO9ZDbCnRunlWOBHxm-z7_ighB5d/pub?output=csv";
+const GOOGLE_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSn8NQqkXMKmBM2uqFWh82P2aUloamM0UD7QOBqFGfkOT5BFnuPNO9ZDbCnRunlWOBHxm-z7_ighB5d/pub?output=csv";
 const MAX_CART_LIMIT = 10;
 
-function closcloseAdsModal
+function closeAdsModal() {
   const modal = document.getElementById('ads-modal');
   if (modal) modal.classList.remove('open');
 }
@@ -1061,12 +1137,12 @@ function renderSelectedItems() {
 
     return `<div class="selected-item-row">
       <div style="flex: 1;">
-        <div style="font-size: 13px; font-weight: 700; color: #fff;">${item.name}</div>
-        <div style="font-size: 12px; color: var(--golden-light);">${item.qty} ခု × ${formatKs(item.unitPrice)} = ${formatKs(lineTotal)}</div>
+        <div style="font-size: 14px; font-weight: 700; color: #fff;">${item.name}</div>
+        <div style="font-size: 13px; color: var(--golden-light);">${item.qty} ခု × ${formatKs(item.unitPrice)} = ${formatKs(lineTotal)}</div>
       </div>
       <div class="qty-controls">
         <button type="button" class="qty-btn" onclick="updateItemQty('${item.id}', -1)">−</button>
-        <span style="font-size: 13.5px; font-weight: 800; min-width: 20px; text-align: center;">${item.qty}</span>
+        <span style="font-size: 14px; font-weight: 800; min-width: 20px; text-align: center;">${item.qty}</span>
         <button type="button" class="qty-btn" onclick="updateItemQty('${item.id}', 1)">+</button>
       </div>
       <button type="button" class="remove-item-x" onclick="removeSelectedItem('${item.id}')">×</button>
@@ -1113,6 +1189,149 @@ function copyValue(val, el) {
     hint.style.color = "var(--golden-neon)";
     hint.style.background = "rgba(251, 191, 36, 0.2)";
   }, 2000);
+}
+
+// CSV Line Parser Helper
+function parseCSVLine(line) {
+  const result = [];
+  let current = '';
+  let inQuotes = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (ch === '"') {
+      inQuotes = !inQuotes;
+    } else if (ch === ',' && !inQuotes) {
+      result.push(current.trim());
+      current = '';
+    } else {
+      current += ch;
+    }
+  }
+  result.push(current.trim());
+  return result;
+}
+
+// Dynamic Load Prices from Google Sheet CSV
+async function loadPricesFromSheet() {
+  if (!GOOGLE_SHEET_CSV_URL) return;
+  try {
+    const res = await fetch(GOOGLE_SHEET_CSV_URL);
+    if (!res.ok) return;
+    const csvText = await res.text();
+    const lines = csvText.split(/\r?\n/).filter(l => l.trim() !== '');
+    if (lines.length < 2) return;
+
+    const rows = lines.slice(1).map(parseCSVLine);
+    
+    // Grouping by Game & Category
+    const gameData = {
+      mlbb: {},
+      mcgg: {},
+      pubg: [],
+      hok: {},
+      ff: []
+    };
+
+    rows.forEach(row => {
+      if (row.length < 4) return;
+      const game = row[0].toLowerCase().trim();
+      const category = row[1].trim();
+      const itemName = row[2].trim();
+      const priceStr = row[3].trim();
+
+      if (game.includes('mobile legends') || game.includes('mlbb')) {
+        if (!gameData.mlbb[category]) gameData.mlbb[category] = [];
+        gameData.mlbb[category].push({ name: itemName, p: priceStr });
+      } else if (game.includes('magic chess') || game.includes('mcgg')) {
+        if (!gameData.mcgg[category]) gameData.mcgg[category] = [];
+        gameData.mcgg[category].push({ name: itemName, p: priceStr });
+      } else if (game.includes('pubg')) {
+        gameData.pubg.push({ u: itemName, p: priceStr });
+      } else if (game.includes('honor') || game.includes('hok')) {
+        if (!gameData.hok[category]) gameData.hok[category] = [];
+        gameData.hok[category].push({ name: itemName, p: priceStr });
+      } else if (game.includes('free') || game.includes('ff')) {
+        gameData.ff.push({ d: itemName, p: priceStr });
+      }
+    });
+
+    // Render MLBB from Sheet if available
+    if (Object.keys(gameData.mlbb).length > 0) {
+      let html = '';
+      for (const cat in gameData.mlbb) {
+        html += `<div class="section-divider">${cat}</div>`;
+        html += gameData.mlbb[cat].map(item => {
+          let img = "https://files.catbox.moe/7puz59.png";
+          if (cat.toLowerCase().includes('pass')) img = "https://files.catbox.moe/iojh1z.png";
+          if (cat.toLowerCase().includes('2x')) img = "https://files.catbox.moe/a0omfu.png";
+          return `<div class="price-card ripple-target" onclick="selectItemAndGoPayment('MLBB ${item.name}', '${item.p}')">
+            <img src="${img}" alt="${item.name}">
+            <div class="p-amt">${item.name}</div>
+            <div class="p-cost">${item.p}</div>
+          </div>`;
+        }).join('');
+      }
+      document.getElementById('mlbb-container').innerHTML = html;
+    }
+
+    // Render MCGG from Sheet if available
+    if (Object.keys(gameData.mcgg).length > 0) {
+      let html = '';
+      for (const cat in gameData.mcgg) {
+        html += `<div class="section-divider">${cat}</div>`;
+        html += gameData.mcgg[cat].map(item => {
+          let img = "https://i.ibb.co/23Nh6tSD/01-KZM7-W9-N38-BMHG47-DZ2-C4-HVRZ.webp";
+          if (cat.toLowerCase().includes('2x')) img = "https://i.ibb.co/HfkjRTdh/01-JSEPG6-R0-J4-AMCXEQWHY0-V9-PW.png";
+          return `<div class="price-card ripple-target" onclick="selectItemAndGoPayment('MCGG ${item.name}', '${item.p}')">
+            <img src="${img}" alt="${item.name}">
+            <div class="p-amt">${item.name}</div>
+            <div class="p-cost">${item.p}</div>
+          </div>`;
+        }).join('');
+      }
+      document.getElementById('mcgg-container').innerHTML = html;
+    }
+
+    // Render PUBG from Sheet if available
+    if (gameData.pubg.length > 0) {
+      document.getElementById('pubg-container').innerHTML = gameData.pubg.map(item => `<div class="price-card ripple-target" onclick="selectItemAndGoPayment('PUBG ${item.u}', '${item.p}')">
+        <img src="https://i.ibb.co/G3Np0HmP/file-0000000036d871faad98d3f3c563bcf1.png" alt="UC">
+        <div class="p-amt">${item.u}</div>
+        <div class="p-cost">${item.p}</div>
+      </div>`).join('');
+    }
+
+    // Render HOK from Sheet if available
+    if (Object.keys(gameData.hok).length > 0) {
+      let html = '';
+      for (const cat in gameData.hok) {
+        html += `<div class="section-divider">${cat}</div>`;
+        html += gameData.hok[cat].map(item => {
+          let img = "https://files.catbox.moe/nqcfc4.png";
+          if (item.name.toLowerCase().includes('weekly card')) img = "https://files.catbox.moe/qm5uw2.webp";
+          else if (item.name.toLowerCase().includes('weekly plus')) img = "https://files.catbox.moe/fkdolk.webp";
+          return `<div class="price-card ripple-target" onclick="selectItemAndGoPayment('HOK ${item.name}', '${item.p}')">
+            <img src="${img}" alt="${item.name}">
+            <div class="p-amt">${item.name}</div>
+            <div class="p-cost">${item.p}</div>
+          </div>`;
+        }).join('');
+      }
+      document.getElementById('hok-container').innerHTML = html;
+    }
+
+    // Render FreeFire from Sheet if available
+    if (gameData.ff.length > 0) {
+      document.getElementById('ff-container').innerHTML = gameData.ff.map(item => `<div class="price-card ripple-target" onclick="selectItemAndGoPayment('FreeFire ${item.d}', '${item.p}')">
+        <img src="https://i.ibb.co/Qjn6J1q8/01-KQP8-RXP8-KW3-B72-Y6-E65-Q0-G8-J.png" alt="FF">
+        <div class="p-amt">${item.d}</div>
+        <div class="p-cost">${item.p}</div>
+      </div>`).join('');
+    }
+
+  } catch (err) {
+    console.warn("Using fallback local prices due to sheet fetch error:", err);
+  }
 }
 
 function populateLists() {
@@ -1264,6 +1483,7 @@ function populateLists() {
 
 document.addEventListener('DOMContentLoaded', function() {
   populateLists();
+  loadPricesFromSheet();
 });
 
 const fileInput = document.getElementById('receipt-upload');
