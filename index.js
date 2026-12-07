@@ -59,6 +59,12 @@ bot.on('callback_query', async (query) => {
         alertNoticeText = "Customer ထံ 'ထည့်ပြီး' စာပို့ပြီးပါပြီ။";
     } else {
         return;
+    } else if (action === 'nopay') {
+        messageToCustomer = "ပြေစာမှားယွင်းနေပါသည် ( သို့မဟုတ် ) ငွေမရောက်ပါ။";
+        alertNoticeText = "Customer ထံ 'ငွေမရောက်ပါ' စာပို့ပြီးပါပြီ။";
+    } else if (action === 'wrongamt') {
+        messageToCustomer = `ဝယ်ယူထားသော ငွေ amount မှာ လုံလောက်မှုမရှိပါ\nပြန်လည် ဝယ်ယူပေးပါ`;
+        alertNoticeText = "Customer ထံ 'ငွေ amount မှားယွင်းနေပါသည်။' စာပို့ပြီးပါပြီ။";
     }
 
     try {
