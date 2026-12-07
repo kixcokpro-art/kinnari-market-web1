@@ -766,6 +766,10 @@ body {
         <div class="smart-icon-ring-sq"><img src="https://i.ibb.co/spWTdf40/05e55d6dd73173f755ab5fde46e98b16.jpg" alt="FreeFire"></div>
         <span>FreeFire</span>
       </div>
+            <div class="cat-card-square ripple-target" onclick="showView('roblox-menu')">
+        <div class="smart-icon-ring-sq"><img src="https://files.catbox.moe/pjhlvy.jpg" alt="Roblox"></div>
+        <span>Roblox</span>
+      </div>
       </div>
     </div>
   </div>
@@ -848,6 +852,37 @@ body {
       </div>
     </div>
     <div class="price-list-container" id="ff-container"></div>
+  </div>
+
+    <!-- ROBLOX MENU (LANDSCAPE + ROBUX SQUARE BOX) -->
+  <div id="roblox-menu" class="home-view">
+    <div class="back-btn ripple-target" onclick="showView('home-main')"><i class="fa-solid fa-arrow-left"></i> နောက်သို့</div>
+    <div class="landscape-banner-box">
+      <img src="https://files.catbox.moe/67navf.jpg" alt="Roblox Landscape">
+    </div>
+    <div class="midnight-black-title">Roblox</div>
+    <div class="grid-container">
+      <div class="cat-card-square ripple-target" onclick="showView('robux-prices')">
+        <div class="smart-icon-ring-sq"><img src="https://files.catbox.moe/pjhlvy.jpg" alt="Robux"></div>
+        <span>Robux</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROBUX PRICES -->
+  <div id="robux-prices" class="home-view">
+    <div class="back-btn ripple-target" onclick="showView('roblox-menu')"><i class="fa-solid fa-arrow-left"></i> နောက်သို့</div>
+    <div class="landscape-banner-box">
+      <img src="https://files.catbox.moe/67navf.jpg" alt="Roblox Landscape">
+    </div>
+    <div class="midnight-black-title">Roblox Robux Price</div>
+    <div class="clean-note-box">
+      <div class="note-title">Note: Robux ဝယ်ယူသည့်အခါ Description တွင် Username ရေးပြီးပို့ပေးပါရန်!</div>
+      <div class="note-time">
+        <i class="fa-solid fa-clock"></i> ကြာချိန်: 5 မိနစ်ကနေ 20 မိနစ်ကြား
+      </div>
+    </div>
+    <div class="price-list-container" id="robux-container"></div>
   </div>
 </main>
 
@@ -1231,6 +1266,7 @@ async function loadPricesFromSheet() {
       pubg: [],
       hok: {},
       ff: []
+      robux: []
     };
 
     rows.forEach(row => {
@@ -1253,6 +1289,8 @@ async function loadPricesFromSheet() {
         gameData.hok[category].push({ name: itemName, p: priceStr });
       } else if (game.includes('free') || game.includes('ff')) {
         gameData.ff.push({ d: itemName, p: priceStr });
+              } else if (game.includes('roblox') || game.includes('robux')) {
+        gameData.robux.push({ r: itemName, p: priceStr });
       }
     });
 
@@ -1326,6 +1364,14 @@ async function loadPricesFromSheet() {
       document.getElementById('ff-container').innerHTML = gameData.ff.map(item => `<div class="price-card ripple-target" onclick="selectItemAndGoPayment('FreeFire ${item.d}', '${item.p}')">
         <img src="https://i.ibb.co/Qjn6J1q8/01-KQP8-RXP8-KW3-B72-Y6-E65-Q0-G8-J.png" alt="FF">
         <div class="p-amt">${item.d}</div>
+        <div class="p-cost">${item.p}</div>
+      </div>`).join('');
+    }
+    // Render Robux from Sheet if available
+    if (gameData.robux.length > 0) {
+      document.getElementById('robux-container').innerHTML = gameData.robux.map(item => `<div class="price-card ripple-target" onclick="selectItemAndGoPayment('Roblox ${item.r}', '${item.p}')">
+        <img src="https://files.catbox.moe/oq86el.png" alt="Robux">
+        <div class="p-amt">${item.r}</div>
         <div class="p-cost">${item.p}</div>
       </div>`).join('');
     }
@@ -1480,6 +1526,24 @@ function populateLists() {
     { d: "4400 Dia", p: "204,700 Ks" }
   ];
   document.getElementById('ff-container').innerHTML = ffPrices.map(item => `<div class="price-card ripple-target" onclick="selectItemAndGoPayment('FreeFire ${item.d}', '${item.p}')"> <img src="https://i.ibb.co/Qjn6J1q8/01-KQP8-RXP8-KW3-B72-Y6-E65-Q0-G8-J.png" alt="FF"> <div class="p-amt">${item.d}</div> <div class="p-cost">${item.p}</div> </div>`).join('');
+
+    // 6. ROBLOX (+300 Ks added to all)
+  const robuxPrices = [
+    { r: "40 Robux", p: "2,500 Ks" },
+    { r: "80 Robux", p: "4,700 Ks" },
+    { r: "120 Robux", p: "6,900 Ks" },
+    { r: "160 Robux", p: "9,100 Ks" },
+    { r: "200 Robux", p: "12,300 Ks" },
+    { r: "240 Robux", p: "14,300 Ks" },
+    { r: "280 Robux", p: "16,300 Ks" },
+    { r: "320 Robux", p: "19,300 Ks" },
+    { r: "400 Robux", p: "23,300 Ks" },
+    { r: "520 Robux", p: "32,300 Ks" },
+    { r: "600 Robux", p: "36,300 Ks" },
+    { r: "720 Robux", p: "43,300 Ks" },
+    { r: "800 Robux", p: "48,300 Ks" }
+  ];
+  document.getElementById('robux-container').innerHTML = robuxPrices.map(item => `<div class="price-card ripple-target" onclick="selectItemAndGoPayment('Roblox ${item.r}', '${item.p}')"> <img src="https://files.catbox.moe/oq86el.png" alt="Robux"> <div class="p-amt">${item.r}</div> <div class="p-cost">${item.p}</div> </div>`).join('');
 }
 
 document.addEventListener('DOMContentLoaded', function() {
