@@ -1612,12 +1612,18 @@ async function sendToTelegram() {
 
   const adminCaption = `💬 စာရောက်လာပါသည်\n\n👤 ပို့သူ: ${tgUserName} ${tgUsernameTag}\n🕒 အချိန်: ${currentTime}\n\n${itemsSummary}📝 အကြောင်းအရာ:\n${userDescription}`;
 
-  const replyMarkup = {
+    const replyMarkup = {
     inline_keyboard: [
       [
         { text: "⏳ စောင့်ပါ", callback_data: `reply_wait_${tgUserId || 'unknown'}` },
         { text: "💰 ရရှိပါသည်", callback_data: `reply_received_${tgUserId || 'unknown'}` },
         { text: "✅ ထည့်ပြီး", callback_data: `reply_done_${tgUserId || 'unknown'}` }
+      ],
+      [
+        { text: "ငွေမရောက်ပါ", callback_data: `reply_nopay_${tgUserId || 'unknown'}` }
+      ],
+      [
+        { text: "ငွေ amount မှားယွင်းနေပါသည်။", callback_data: `reply_wrongamt_${tgUserId || 'unknown'}` }
       ]
     ]
   };
