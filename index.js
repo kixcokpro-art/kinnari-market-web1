@@ -77,6 +77,21 @@ bot.on('callback_query', async (query) => {
 });
 
 // Relay Direct Messages from Customers to Owner & Admin
+// Auto reply when customer sends /start
+bot.onText(/^\/start/, async (msg) => {
+    const chatId = msg.chat.id;
+    if (AUTHORIZED_STAFF_IDS.includes(String(chatId))) return;
+
+    const startText =
+        `မင်္ဂလာပါ Kinnari Market Bot မှာကြိုဆိုပါတယ်ဗျာ့ ♥️\n` +
+        `ဈေးနှုန်းများကို "ဝယ်ယူမည်" ကိုနှိပ်၍ ကြည့်နိုင်ပါတယ်ဗျာ့`;
+
+    try {
+        await bot.sendMessage(chatId, startText);
+    } catch (err) {
+        console.error("Error sending /start message:", err);
+    }
+});
 bot.on('message', (msg) => {
     const chatId = String(msg.chat.id);
 
