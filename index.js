@@ -54,17 +54,17 @@ bot.on('callback_query', async (query) => {
     } else if (action === 'received') {
         messageToCustomer = "ငွေရောက်ရှိပါသည်။ ဝယ်ယူထားသည့် items ကိုဖြည့်သွင်းပေးပါမယ်။💰";
         alertNoticeText = "Customer ထံ 'ရရှိပါသည်' စာပို့ပြီးပါပြီ။";
-    } else if (action === 'done') {
+        } else if (action === 'done') {
         messageToCustomer = `ဝယ်ယူထားသော Items ဖြည့်သွင်းပြီးပါပြီ။✅\nဝယ်ယူအားပေးမှုအတွက်ကျေးဇူးတင်ပါသည်။❤️`;
         alertNoticeText = "Customer ထံ 'ထည့်ပြီး' စာပို့ပြီးပါပြီ။";
-    } else {
-        return;
     } else if (action === 'nopay') {
         messageToCustomer = "ပြေစာမှားယွင်းနေပါသည် ( သို့မဟုတ် ) ငွေမရောက်ပါ။";
         alertNoticeText = "Customer ထံ 'ငွေမရောက်ပါ' စာပို့ပြီးပါပြီ။";
     } else if (action === 'wrongamt') {
         messageToCustomer = `ဝယ်ယူထားသော ငွေ amount မှာ လုံလောက်မှုမရှိပါ\nပြန်လည် ဝယ်ယူပေးပါ`;
         alertNoticeText = "Customer ထံ 'ငွေ amount မှားယွင်းနေပါသည်။' စာပို့ပြီးပါပြီ။";
+    } else {
+        return;
     }
 
     try {
